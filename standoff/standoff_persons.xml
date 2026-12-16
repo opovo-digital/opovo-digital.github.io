@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="pt-BR">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>O Povo – Edição Digital Acadêmica — Standoff de Pessoas</title>
+        <respStmt>
+          <resp>Identificação, anotação e curadoria das entidades</resp>
+          <persName xml:id="cm">Carla Menegat</persName>
+        </respStmt>
+        <respStmt>
+          <resp>Propostas iniciais de identificação (a validar pela coordenadora; marcadas com @resp="#claude")</resp>
+          <name xml:id="claude">Claude (Anthropic)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Projeto O Povo – Edição Digital Acadêmica, IFSul – Câmpus Gravataí</publisher>
+        <availability status="unknown"><p>Documento de trabalho.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Arquivo auxiliar com as pessoas mencionadas nos números de <title>O Povo</title> (1838–1840),
+          modeladas em TEI P5 por standoff markup. Um único arquivo por tipo de entidade serve a todos
+          os números do jornal; os textos apontam para cá com <att>ref</att>.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Modelo alinhado ao da Varela Digital: identificadores legíveis em <att>xml:id</att>, iguais aos da
+          Varela Digital quando a entidade é a mesma (com <att>sameAs</att> apontando para o URI da Varela);
+          <gi>idno</gi> com <att>type</att>="wikidata", "viaf" ou "geonames" quando houver, e
+          <att>type</att>="project" com o URI do projeto. As formas impressas nos números do jornal são
+          registradas com <att>type</att>="attested". Quem fez cada identificação é registrado em
+          <att>resp</att>, com grau de certeza em <att>cert</att>.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-16" who="#claude">Arquivo criado a partir das entidades do N.º 1.</change>
+    </revisionDesc>
+  </teiHeader>
+  <standOff>
+    <listPerson>
+    <person xml:id="francisco_xavier_ferreira" resp="#claude" cert="high">
+      <persName>Francisco Xavier Ferreira</persName>
+      <persName type="attested">Xavier Ferreira</persName>
+      <persName type="attested">Ferreira</persName>
+      <idno type="project">https://opovo-digital.github.io/person/francisco_xavier_ferreira</idno>
+      <note>Objeto da Necrologia do N.º 1: preso após a reação de 15 de junho de 1836 em Porto Alegre, morto na Fortaleza de Villegaignon (Rio de Janeiro) em 1838, segundo o jornal. Identificação externa a pesquisar.</note>
+    </person>
+    <person xml:id="francisco_antonio_avila" resp="#claude" cert="high">
+      <persName>Francisco Antonio de Avila</persName>
+      <persName type="attested">Francisco Antonio d’Avila</persName>
+      <idno type="project">https://opovo-digital.github.io/person/francisco_antonio_avila</idno>
+      <note>Segundo a nota do N.º 1: preso em outubro de 1836, morto a bordo de uma canhoneira em 20 de setembro de 1837.</note>
+    </person>
+    <person xml:id="jeronimo_gomes_jardim" resp="#claude" cert="high">
+      <persName>Jeronimo Gomes Jardim</persName>
+      <idno type="project">https://opovo-digital.github.io/person/jeronimo_gomes_jardim</idno>
+      <note>Segundo a nota do N.º 1: preso em 6 de setembro de 1836 após render a Colônia de São Leopoldo. Não confundir com José Gomes de Vasconcelos Jardim (gomes_jardim, na Varela Digital).</note>
+    </person>
+    <person xml:id="jose_clemente_pereira" resp="#claude" cert="high">
+      <persName>José Clemente Pereira</persName>
+      <idno type="project">https://opovo-digital.github.io/person/jose_clemente_pereira</idno>
+      <note>Citado na carta do Rio de Janeiro (N.º 1) como &quot;portuguez&quot; à frente dos que governam o Brasil. Identificadores externos a acrescentar.</note>
+    </person>
+    <person xml:id="vasconcellos" resp="#claude" cert="medium">
+      <persName>Vasconcellos</persName>
+      <idno type="project">https://opovo-digital.github.io/person/vasconcellos</idno>
+      <note>Ministro citado no N.º 1 (&quot;o Ministerio, á frente do qual está o perfido e corrupto Vasconcellos&quot;). Hipótese: Bernardo Pereira de Vasconcelos — a confirmar.</note>
+    </person>
+    <person xml:id="calmon" resp="#claude" cert="low">
+      <persName>Calmaó</persName>
+      <persName type="attested">Calmóes</persName>
+      <idno type="project">https://opovo-digital.github.io/person/calmon</idno>
+      <note>Citado no N.º 1 como &quot;outra influencia&quot; no governo imperial e como comandante de uma coluna. Hipótese: Miguel Calmon du Pin e Almeida (ministro) — a confirmar; as duas menções podem não ser a mesma pessoa.</note>
+    </person>
+    <person xml:id="torres" resp="#claude" cert="low">
+      <persName>Torres</persName>
+      <idno type="project">https://opovo-digital.github.io/person/torres</idno>
+      <note>Citado com &quot;os Calmóes, Vasconcellos&quot; (N.º 1). Identificação a fazer.</note>
+    </person>
+    <person xml:id="francisco_chagas_santos" sameAs="https://carlamenegat.github.io/VarelaDigital/person/francisco_chagas_santos" resp="#claude" cert="low">
+      <persName>Francisco das Chagas Santos</persName>
+      <persName type="attested">Chagas</persName>
+      <idno type="wikidata">https://www.wikidata.org/wiki/Q8962587</idno>
+      <idno type="project">https://opovo-digital.github.io/person/francisco_chagas_santos</idno>
+      <note>&quot;o General Chagas&quot;, Comandante das Armas no Rio de Janeiro segundo o N.º 1. Identificação com a entrada da Varela Digital a confirmar.</note>
+    </person>
+    <person xml:id="meirelles_medico" resp="#claude" cert="low">
+      <persName>Meirelles</persName>
+      <idno type="project">https://opovo-digital.github.io/person/meirelles_medico</idno>
+      <note>Médico (&quot;os Doutores Meirelles e Jacinto&quot;, N.º 1). Identificação a fazer.</note>
+    </person>
+    <person xml:id="jacinto_medico" resp="#claude" cert="low">
+      <persName>Jacinto</persName>
+      <idno type="project">https://opovo-digital.github.io/person/jacinto_medico</idno>
+      <note>Médico (&quot;os Doutores Meirelles e Jacinto&quot;, N.º 1). Identificação a fazer.</note>
+    </person>
+    <person xml:id="marechal_barreto" sameAs="https://carlamenegat.github.io/VarelaDigital/person/marechal_barreto" resp="#claude" cert="high">
+      <persName>Sebastião Barreto Pereira Pinto</persName>
+      <persName type="attested">Sebastiaó Barreto</persName>
+      <idno type="wikidata">https://www.wikidata.org/wiki/Q10369073</idno>
+      <idno type="viaf">https://viaf.org/en/viaf/9947173669188307660004</idno>
+      <idno type="project">https://opovo-digital.github.io/person/marechal_barreto</idno>
+      <note>Comandante imperial; o N.º 1 noticia sua derrota.</note>
+    </person>
+    <person xml:id="zambeccari" sameAs="https://carlamenegat.github.io/VarelaDigital/person/zambeccari" resp="#claude" cert="high">
+      <persName>Tito Livio Zambeccari</persName>
+      <persName type="attested">Zambeccari</persName>
+      <idno type="wikidata">https://www.wikidata.org/wiki/Q3529584</idno>
+      <idno type="viaf">https://viaf.org/en/viaf/67521090</idno>
+      <idno type="project">https://opovo-digital.github.io/person/zambeccari</idno>
+      <note>Preso na Fortaleza de Santa Cruz segundo o N.º 1.</note>
+    </person>
+    <person xml:id="marques_lisboa" resp="#claude" cert="medium">
+      <persName>Marques Lisbóa</persName>
+      <idno type="project">https://opovo-digital.github.io/person/marques_lisboa</idno>
+      <note>Nomeado comandante das forças navais na Província do Rio Grande (N.º 1). Hipótese: Joaquim Marques Lisboa — a confirmar.</note>
+    </person>
+    </listPerson>
+  </standOff>
+</TEI>

@@ -1,0 +1,120 @@
+<teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title>O Povo, n.º 1 (Piratini, 1 de setembro de 1838): edição digital</title>
+      <respStmt>
+        <resp>transcrição, revisão e codificação</resp>
+        <persName xml:id="cm">Carla Menegat</persName>
+      </respStmt>
+      <respStmt>
+        <resp>OCR inicial (Kraken 7.1, modelo CATMuS-Print Large) e esboço automático da codificação</resp>
+        <name xml:id="claude">Claude (Anthropic)</name>
+      </respStmt>
+    </titleStmt>
+    <editionStmt>
+      <edition>Esboço de trabalho, <date when="2026-12-16">16 dez. 2026</date></edition>
+    </editionStmt>
+    <publicationStmt>
+      <authority>Projeto O Povo – Edição Digital Acadêmica, IFSul – Câmpus Gravataí</authority>
+      <availability status="unknown">
+        <p>Documento de trabalho, ainda não publicado.</p>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <listBibl>
+        <bibl type="original" xml:id="src_original">
+          <title level="j" ref="#org_periodico_povo">O Povo</title>.
+          <title type="sub">Jornal politico, litterario, e ministerial da Republica Rio Grandense</title>.
+          <biblScope unit="volume" n="1">V. I</biblScope>,
+          <biblScope unit="issue" n="1">N. 1</biblScope>.
+          <pubPlace><placeName ref="#pl_piratini">Piratini</placeName></pubPlace>:
+          <publisher><orgName ref="#org_typographia">Typographia Republicana Rio-Grandense</orgName></publisher>,
+          <date when="1838-09-01">1 set. 1838</date>.
+          <extent>4 p.</extent>
+        </bibl>
+        <bibl type="facsimile" xml:id="src_facsimile">
+          <title level="j">O Povo</title> (edição fac-similar).
+          <publisher>Editora Globo</publisher>, <date when="1930">1930</date>.
+          <note>Exemplar do acervo da coordenadora. Este número ocupa as páginas 1–4 do volume
+            (imagens OPOVO_015 a OPOVO_018).</note>
+        </bibl>
+      </listBibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <projectDesc>
+      <p>Edição digital acadêmica do jornal <title>O Povo</title> (1838–1840), órgão oficial da
+        República Rio-Grandense, a partir da edição fac-similar de 1930. Cada número do jornal
+        (e cada suplemento ou boletim) é codificado num arquivo TEI.</p>
+    </projectDesc>
+    <editorialDecl>
+      <correction>
+        <p>Texto obtido por OCR e corrigido pela imagem. Na camada diplomática mantêm-se as formas
+          impressas, inclusive os erros tipográficos do jornal, conferidos no volume. Esses erros são
+          registrados com <gi>choice</gi>/<gi>sic</gi>/<gi>corr</gi>; a correção proposta traz
+          <att>resp</att> e <att>cert</att>.</p>
+      </correction>
+      <normalization>
+        <p>A camada diplomática conserva a grafia impressa (por exemplo, <mentioned>naó</mentioned>,
+          <mentioned>he</mentioned>, <mentioned>huma</mentioned>). A camada atualizada é registrada com
+          <gi>choice</gi>/<gi>orig</gi>/<gi>reg</gi>. Neste esboço ela cobre só um subconjunto seguro de
+          correspondências; as terminações verbais em <mentioned>-aó</mentioned> (que podem corresponder a
+          <mentioned>-ão</mentioned> ou a <mentioned>-am</mentioned>) ainda não foram regularizadas.</p>
+      </normalization>
+      <hyphenation eol="all">
+        <p>O hífen de fim de linha é registrado como <tag>pc force="weak"</tag> seguido de
+          <tag>lb break="no"</tag>. O hífen de palavra composta que cai no fim de linha
+          (<mentioned>Vende-se</mentioned>) é mantido como texto, também com <tag>lb break="no"</tag>.</p>
+      </hyphenation>
+      <quotation marks="all">
+        <p>As aspas repetidas no início de cada linha de uma citação (prática tipográfica da época)
+          são registradas com <tag>pc type="quote" subtype="running"</tag>.</p>
+      </quotation>
+      <segmentation>
+        <p>As linhas seguem a segmentação do Kraken. Cada <gi>lb</gi> aponta, por <att>facs</att>,
+          para uma <gi>zone</gi> com as coordenadas da linha na imagem.</p>
+      </segmentation>
+      <interpretation>
+        <p>Pessoas, lugares, organizações, títulos e datas marcados neste esboço são uma proposta
+          inicial. As entidades ficam em arquivos de standoff por tipo (pessoas, lugares, organizações),
+          comuns a todos os números, apontados por <att>ref</att> com os prefixos declarados em
+          <gi>listPrefixDef</gi>; identificações incertas levam <att>cert</att>="low".</p>
+      </interpretation>
+    </editorialDecl>
+    <listPrefixDef>
+      <prefixDef ident="pes" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_persons.xml#$1">
+        <p>Pessoas: arquivo único de entidades do projeto.</p>
+      </prefixDef>
+      <prefixDef ident="lug" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_places.xml#$1">
+        <p>Lugares.</p>
+      </prefixDef>
+      <prefixDef ident="org" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_orgs.xml#$1">
+        <p>Organizações e periódicos.</p>
+      </prefixDef>
+    </listPrefixDef>
+    <tagsDecl>
+      <rendition xml:id="it" scheme="css">font-style: italic;</rendition>
+      <rendition xml:id="c" scheme="css">text-align: center;</rendition>
+      <rendition xml:id="right" scheme="css">text-align: right;</rendition>
+      <rendition xml:id="caps" scheme="css">text-transform: uppercase;</rendition>
+      <rendition xml:id="spaced" scheme="css">letter-spacing: 0.2em;</rendition>
+      <rendition xml:id="title" scheme="free">Título do jornal em tipo ornamental de grande corpo,
+        entre dois florões.</rendition>
+      <rendition xml:id="box" scheme="free">Texto dentro de um quadro (filete em volta).</rendition>
+      <rendition xml:id="span" scheme="free">Bloco que ocupa a largura das duas colunas.</rendition>
+      <rendition xml:id="rule" scheme="free">Filete horizontal separando blocos.</rendition>
+      <rendition xml:id="runningQuotes" scheme="free">Citação com aspas repetidas no início de cada
+        linha.</rendition>
+    </tagsDecl>
+  </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="pt">Português, na grafia impressa em 1838.</language>
+      <language ident="la">Latim.</language>
+    </langUsage>
+  </profileDesc>
+  <revisionDesc>
+    <change when="2026-12-16" who="#claude">Esboço gerado automaticamente a partir da transcrição
+      corrigida das quatro páginas, com as correções propostas na conferência com as imagens.</change>
+  </revisionDesc>
+</teiHeader>

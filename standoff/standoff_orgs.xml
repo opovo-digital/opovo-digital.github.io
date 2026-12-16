@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="pt-BR">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>O Povo – Edição Digital Acadêmica — Standoff de Organizações</title>
+        <respStmt>
+          <resp>Identificação, anotação e curadoria das entidades</resp>
+          <persName xml:id="cm">Carla Menegat</persName>
+        </respStmt>
+        <respStmt>
+          <resp>Propostas iniciais de identificação (a validar pela coordenadora; marcadas com @resp="#claude")</resp>
+          <name xml:id="claude">Claude (Anthropic)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Projeto O Povo – Edição Digital Acadêmica, IFSul – Câmpus Gravataí</publisher>
+        <availability status="unknown"><p>Documento de trabalho.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Arquivo auxiliar com as organizações e periódicos mencionadas nos números de <title>O Povo</title> (1838–1840),
+          modeladas em TEI P5 por standoff markup. Um único arquivo por tipo de entidade serve a todos
+          os números do jornal; os textos apontam para cá com <att>ref</att>.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Modelo alinhado ao da Varela Digital: identificadores legíveis em <att>xml:id</att>, iguais aos da
+          Varela Digital quando a entidade é a mesma (com <att>sameAs</att> apontando para o URI da Varela);
+          <gi>idno</gi> com <att>type</att>="wikidata", "viaf" ou "geonames" quando houver, e
+          <att>type</att>="project" com o URI do projeto. As formas impressas nos números do jornal são
+          registradas com <att>type</att>="attested". Quem fez cada identificação é registrado em
+          <att>resp</att>, com grau de certeza em <att>cert</att>.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-16" who="#claude">Arquivo criado a partir das entidades do N.º 1.</change>
+    </revisionDesc>
+  </teiHeader>
+  <standOff>
+    <listOrg>
+    <org xml:id="periodico_povo" type="periodical" sameAs="https://carlamenegat.github.io/VarelaDigital/org/periodico_povo" resp="#claude" cert="high">
+      <orgName>O Povo</orgName>
+      <orgName type="attested">O POVO</orgName>
+      <idno type="wikidata">https://www.wikidata.org/wiki/Q10339599</idno>
+      <idno type="project">https://opovo-digital.github.io/org/periodico_povo</idno>
+      <note>O próprio jornal.</note>
+    </org>
+    <org xml:id="typographia_republicana" type="printingHouse" resp="#claude" cert="high">
+      <orgName>Typographia Republicana Rio-Grandense</orgName>
+      <orgName type="attested">TYPOGRAPHIA REPUBLICANA RIO-GRANDENSE</orgName>
+      <idno type="project">https://opovo-digital.github.io/org/typographia_republicana</idno>
+      <note>Tipografia oficial da República Rio-Grandense, em Piratini.</note>
+    </org>
+    <org xml:id="exercito_farroupilha" type="military" sameAs="https://carlamenegat.github.io/VarelaDigital/org/exercito_farroupilha" resp="#claude" cert="high">
+      <orgName>Exército Republicano Rio-Grandense</orgName>
+      <orgName type="attested">Exercito Republicano Rio Grandense</orgName>
+      <idno type="project">https://opovo-digital.github.io/org/exercito_farroupilha</idno>
+    </org>
+    <org xml:id="giovine_italia" type="periodical" resp="#claude" cert="medium">
+      <orgName>Joven Italia</orgName>
+      <idno type="project">https://opovo-digital.github.io/org/giovine_italia</idno>
+      <note>Citada como &quot;folheto que se imprime na Europa&quot;, Vol. V (epígrafe e Prospecto do N.º 1). Hipótese: La Giovine Italia, de Giuseppe Mazzini — a confirmar.</note>
+    </org>
+    <org xml:id="o_parlamentar" type="periodical" resp="#claude" cert="low">
+      <orgName>O Parlamentar</orgName>
+      <orgName type="attested">Parlamentar</orgName>
+      <idno type="project">https://opovo-digital.github.io/org/o_parlamentar</idno>
+      <note>Periódico citado como fonte de notícia no N.º 1. A identificar.</note>
+    </org>
+    </listOrg>
+  </standOff>
+</TEI>

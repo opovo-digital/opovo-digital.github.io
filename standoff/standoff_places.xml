@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="pt-BR">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>O Povo – Edição Digital Acadêmica — Standoff de Lugares</title>
+        <respStmt>
+          <resp>Identificação, anotação e curadoria das entidades</resp>
+          <persName xml:id="cm">Carla Menegat</persName>
+        </respStmt>
+        <respStmt>
+          <resp>Propostas iniciais de identificação (a validar pela coordenadora; marcadas com @resp="#claude")</resp>
+          <name xml:id="claude">Claude (Anthropic)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Projeto O Povo – Edição Digital Acadêmica, IFSul – Câmpus Gravataí</publisher>
+        <availability status="unknown"><p>Documento de trabalho.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Arquivo auxiliar com as localidades mencionadas nos números de <title>O Povo</title> (1838–1840),
+          modeladas em TEI P5 por standoff markup. Um único arquivo por tipo de entidade serve a todos
+          os números do jornal; os textos apontam para cá com <att>ref</att>.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Modelo alinhado ao da Varela Digital: identificadores legíveis em <att>xml:id</att>, iguais aos da
+          Varela Digital quando a entidade é a mesma (com <att>sameAs</att> apontando para o URI da Varela);
+          <gi>idno</gi> com <att>type</att>="wikidata", "viaf" ou "geonames" quando houver, e
+          <att>type</att>="project" com o URI do projeto. As formas impressas nos números do jornal são
+          registradas com <att>type</att>="attested". Quem fez cada identificação é registrado em
+          <att>resp</att>, com grau de certeza em <att>cert</att>.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-16" who="#claude">Arquivo criado a partir das entidades do N.º 1.</change>
+    </revisionDesc>
+  </teiHeader>
+  <standOff>
+    <listPlace>
+    <place xml:id="piratini" sameAs="https://carlamenegat.github.io/VarelaDigital/place/piratini" resp="#claude" cert="high">
+      <placeName>Piratini</placeName>
+      <placeName type="attested">PIRATINI</placeName>
+      <location><geo>-31.4474 -53.0963</geo></location>
+      <idno type="geonames">https://www.geonames.org/3453524/piratini.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/piratini</idno>
+      <note>Primeira capital da República Rio-Grandense; local de publicação de O Povo até o N.º 45.</note>
+    </place>
+    <place xml:id="europa" resp="#claude" cert="high">
+      <placeName>Europa</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/europa</idno>
+    </place>
+    <place xml:id="brasil" sameAs="https://carlamenegat.github.io/VarelaDigital/place/brasil" resp="#claude" cert="high">
+      <placeName>Brasil</placeName>
+      <placeName type="attested">Brazil</placeName>
+      <location><geo>-10 -55</geo></location>
+      <idno type="geonames">https://www.geonames.org/3469034/brazil.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/brasil</idno>
+      <note>Império do Brasil.</note>
+    </place>
+    <place xml:id="rio_grande_sul" sameAs="https://carlamenegat.github.io/VarelaDigital/place/rio_grande_sul" resp="#claude" cert="high">
+      <placeName>Rio Grande do Sul</placeName>
+      <placeName type="attested">Rio-Grande</placeName>
+      <placeName type="attested">Rio Grande</placeName>
+      <idno type="geonames">https://www.geonames.org/3451133/rio-grande-do-sul.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/rio_grande_sul</idno>
+      <note>A Província. Em &quot;Barcos de Rio-Grande&quot; (N.º 1) pode ser o porto de Rio Grande (rio_grande na Varela Digital).</note>
+    </place>
+    <place xml:id="rio_de_janeiro" sameAs="https://carlamenegat.github.io/VarelaDigital/place/rio_de_janeiro" resp="#claude" cert="high">
+      <placeName>Rio de Janeiro</placeName>
+      <idno type="geonames">https://www.geonames.org/3451190/rio-de-janeiro.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/rio_de_janeiro</idno>
+      <note>Capital do Império.</note>
+    </place>
+    <place xml:id="porto_alegre" sameAs="https://carlamenegat.github.io/VarelaDigital/place/porto_alegre" resp="#claude" cert="high">
+      <placeName>Porto Alegre</placeName>
+      <idno type="geonames">https://www.geonames.org/3452925/porto-alegre.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/porto_alegre</idno>
+    </place>
+    <place xml:id="bahia" resp="#claude" cert="high">
+      <placeName>Bahia</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/bahia</idno>
+      <note>Província.</note>
+    </place>
+    <place xml:id="pernambuco" resp="#claude" cert="high">
+      <placeName>Pernambuco</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/pernambuco</idno>
+      <note>Província.</note>
+    </place>
+    <place xml:id="sao_leopoldo" sameAs="https://carlamenegat.github.io/VarelaDigital/place/sao_leopoldo" resp="#claude" cert="high">
+      <placeName>São Leopoldo</placeName>
+      <placeName type="attested">Saó Leopoldo</placeName>
+      <idno type="geonames">https://www.geonames.org/3448622/sao-leopoldo.html</idno>
+      <idno type="project">https://opovo-digital.github.io/place/sao_leopoldo</idno>
+      <note>&quot;Colonia de Saó Leopoldo&quot;.</note>
+    </place>
+    <place xml:id="fortaleza_santa_cruz" resp="#claude" cert="high">
+      <placeName>Fortaleza de Santa Cruz</placeName>
+      <placeName type="attested">fortaleza de Santa Cruz</placeName>
+      <placeName type="attested">Fortaleza da Santa Cruz</placeName>
+      <placeName type="attested">Santa Cruz</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/fortaleza_santa_cruz</idno>
+      <note>Fortaleza da barra do Rio de Janeiro, usada como prisão. Não confundir com santa_cruz (Santa Cruz do Sul) da Varela Digital.</note>
+    </place>
+    <place xml:id="fortaleza_villegaignon" resp="#claude" cert="high">
+      <placeName>Fortaleza de Villegaignon</placeName>
+      <placeName type="attested">Villegaignon</placeName>
+      <placeName type="attested">Vil-leganignon</placeName>
+      <placeName type="attested">Ville-gaignon</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/fortaleza_villegaignon</idno>
+      <note>Fortaleza na baía de Guanabara, usada como prisão.</note>
+    </place>
+    <place xml:id="cadeia_aljube" resp="#claude" cert="high">
+      <placeName>Cadeia do Aljube</placeName>
+      <placeName type="attested">Cadéa do Aljube</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/cadeia_aljube</idno>
+      <note>Prisão no Rio de Janeiro.</note>
+    </place>
+    <place xml:id="hospital_campo_honra" resp="#claude" cert="medium">
+      <placeName>Hospital do Campo da Honra</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/hospital_campo_honra</idno>
+      <note>Rio de Janeiro.</note>
+    </place>
+    <place xml:id="praia_d_manoel" resp="#claude" cert="medium">
+      <placeName>Praia de D. Manoel</placeName>
+      <placeName type="attested">praia de D. Manoel</placeName>
+      <idno type="project">https://opovo-digital.github.io/place/praia_d_manoel</idno>
+      <note>Rio de Janeiro.</note>
+    </place>
+    </listPlace>
+  </standOff>
+</TEI>

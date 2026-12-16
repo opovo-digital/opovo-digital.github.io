@@ -1,0 +1,1022 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="opovo_n001" xml:lang="pt">
+<teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title>O Povo, n.º 1 (Piratini, 1 de setembro de 1838): edição digital</title>
+      <respStmt>
+        <resp>transcrição, revisão e codificação</resp>
+        <persName xml:id="cm">Carla Menegat</persName>
+      </respStmt>
+      <respStmt>
+        <resp>OCR inicial (Kraken 7.1, modelo CATMuS-Print Large) e esboço automático da codificação</resp>
+        <name xml:id="claude">Claude (Anthropic)</name>
+      </respStmt>
+    </titleStmt>
+    <editionStmt>
+      <edition>Esboço de trabalho, <date when="2026-12-16">16 dez. 2026</date></edition>
+    </editionStmt>
+    <publicationStmt>
+      <authority>Projeto O Povo – Edição Digital Acadêmica, IFSul – Câmpus Gravataí</authority>
+      <availability status="unknown">
+        <p>Documento de trabalho, ainda não publicado.</p>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <listBibl>
+        <bibl type="original" xml:id="src_original">
+          <title level="j" ref="org:periodico_povo">O Povo</title>.
+          <title type="sub">Jornal politico, litterario, e ministerial da Republica Rio Grandense</title>.
+          <biblScope unit="volume" n="1">V. I</biblScope>,
+          <biblScope unit="issue" n="1">N. 1</biblScope>.
+          <pubPlace><placeName ref="lug:piratini">Piratini</placeName></pubPlace>:
+          <publisher><orgName ref="org:typographia_republicana">Typographia Republicana Rio-Grandense</orgName></publisher>,
+          <date when="1838-09-01">1 set. 1838</date>.
+          <extent>4 p.</extent>
+        </bibl>
+        <bibl type="facsimile" xml:id="src_facsimile">
+          <title level="j">O Povo</title> (edição fac-similar).
+          <publisher>Editora Globo</publisher>, <date when="1930">1930</date>.
+          <note>Exemplar do acervo da coordenadora. Este número ocupa as páginas 1–4 do volume
+            (imagens OPOVO_015 a OPOVO_018).</note>
+        </bibl>
+      </listBibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <projectDesc>
+      <p>Edição digital acadêmica do jornal <title>O Povo</title> (1838–1840), órgão oficial da
+        República Rio-Grandense, a partir da edição fac-similar de 1930. Cada número do jornal
+        (e cada suplemento ou boletim) é codificado num arquivo TEI.</p>
+    </projectDesc>
+    <editorialDecl>
+      <correction>
+        <p>Texto obtido por OCR e corrigido pela imagem. Na camada diplomática mantêm-se as formas
+          impressas, inclusive os erros tipográficos do jornal, conferidos no volume. Esses erros são
+          registrados com <gi>choice</gi>/<gi>sic</gi>/<gi>corr</gi>; a correção proposta traz
+          <att>resp</att> e <att>cert</att>.</p>
+      </correction>
+      <normalization>
+        <p>A camada diplomática conserva a grafia impressa (por exemplo, <mentioned>naó</mentioned>,
+          <mentioned>he</mentioned>, <mentioned>huma</mentioned>). A camada atualizada é registrada com
+          <gi>choice</gi>/<gi>orig</gi>/<gi>reg</gi>. Neste esboço ela cobre só um subconjunto seguro de
+          correspondências; as terminações verbais em <mentioned>-aó</mentioned> (que podem corresponder a
+          <mentioned>-ão</mentioned> ou a <mentioned>-am</mentioned>) ainda não foram regularizadas.</p>
+      </normalization>
+      <hyphenation eol="all">
+        <p>O hífen de fim de linha é registrado como <tag>pc force="weak"</tag> seguido de
+          <tag>lb break="no"</tag>. O hífen de palavra composta que cai no fim de linha
+          (<mentioned>Vende-se</mentioned>) é mantido como texto, também com <tag>lb break="no"</tag>.</p>
+      </hyphenation>
+      <quotation marks="all">
+        <p>As aspas repetidas no início de cada linha de uma citação (prática tipográfica da época)
+          são registradas com <tag>pc type="quote" subtype="running"</tag>.</p>
+      </quotation>
+      <segmentation>
+        <p>As linhas seguem a segmentação do Kraken. Cada <gi>lb</gi> aponta, por <att>facs</att>,
+          para uma <gi>zone</gi> com as coordenadas da linha na imagem.</p>
+      </segmentation>
+      <interpretation>
+        <p>Pessoas, lugares, organizações, títulos e datas marcados neste esboço são uma proposta
+          inicial. As entidades ficam em arquivos de standoff por tipo (pessoas, lugares, organizações),
+          comuns a todos os números, apontados por <att>ref</att> com os prefixos declarados em
+          <gi>listPrefixDef</gi>; identificações incertas levam <att>cert</att>="low".</p>
+      </interpretation>
+    </editorialDecl>
+    <listPrefixDef>
+      <prefixDef ident="pes" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_persons.xml#$1">
+        <p>Pessoas: arquivo único de entidades do projeto.</p>
+      </prefixDef>
+      <prefixDef ident="lug" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_places.xml#$1">
+        <p>Lugares.</p>
+      </prefixDef>
+      <prefixDef ident="org" matchPattern="([a-z0-9_]+)" replacementPattern="../standoff/standoff_orgs.xml#$1">
+        <p>Organizações e periódicos.</p>
+      </prefixDef>
+    </listPrefixDef>
+    <tagsDecl>
+      <rendition xml:id="it" scheme="css">font-style: italic;</rendition>
+      <rendition xml:id="c" scheme="css">text-align: center;</rendition>
+      <rendition xml:id="right" scheme="css">text-align: right;</rendition>
+      <rendition xml:id="caps" scheme="css">text-transform: uppercase;</rendition>
+      <rendition xml:id="spaced" scheme="css">letter-spacing: 0.2em;</rendition>
+      <rendition xml:id="title" scheme="free">Título do jornal em tipo ornamental de grande corpo,
+        entre dois florões.</rendition>
+      <rendition xml:id="box" scheme="free">Texto dentro de um quadro (filete em volta).</rendition>
+      <rendition xml:id="span" scheme="free">Bloco que ocupa a largura das duas colunas.</rendition>
+      <rendition xml:id="rule" scheme="free">Filete horizontal separando blocos.</rendition>
+      <rendition xml:id="runningQuotes" scheme="free">Citação com aspas repetidas no início de cada
+        linha.</rendition>
+    </tagsDecl>
+  </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="pt">Português, na grafia impressa em 1838.</language>
+      <language ident="la">Latim.</language>
+    </langUsage>
+  </profileDesc>
+  <revisionDesc>
+    <change when="2026-12-16" who="#claude">Esboço gerado automaticamente a partir da transcrição
+      corrigida das quatro páginas, com as correções propostas na conferência com as imagens.</change>
+  </revisionDesc>
+</teiHeader>
+
+<facsimile>
+<surface xml:id="OPOVO_015" ulx="0" uly="0" lrx="2036" lry="2987">
+<graphic url="OPOVO_015.tif" width="2036px" height="2987px"/>
+<zone xml:id="OPOVO_015_z001" type="line" ulx="64" uly="151" lrx="239" lry="233"/>
+<zone xml:id="OPOVO_015_z002" type="line" ulx="117" uly="227" lrx="222" lry="280"/>
+<zone xml:id="OPOVO_015_z003" type="line" ulx="461" uly="159" lrx="1399" lry="237"/>
+<zone xml:id="OPOVO_015_z004" type="line" ulx="146" uly="373" lrx="189" lry="592"/>
+<zone xml:id="OPOVO_015_z005" type="line" ulx="91" uly="469" lrx="149" lry="550"/>
+<zone xml:id="OPOVO_015_z006" type="line" ulx="1629" uly="172" lrx="1757" lry="245"/>
+<zone xml:id="OPOVO_015_z007" type="line" ulx="63" uly="627" lrx="1765" lry="710"/>
+<zone xml:id="OPOVO_015_z008" type="line" ulx="99" uly="733" lrx="881" lry="798"/>
+<zone xml:id="OPOVO_015_z009" type="line" ulx="64" uly="773" lrx="881" lry="836"/>
+<zone xml:id="OPOVO_015_z010" type="line" ulx="63" uly="816" lrx="880" lry="874"/>
+<zone xml:id="OPOVO_015_z011" type="line" ulx="63" uly="847" lrx="880" lry="909"/>
+<zone xml:id="OPOVO_015_z012" type="line" ulx="63" uly="882" lrx="870" lry="955"/>
+<zone xml:id="OPOVO_015_z013" type="line" ulx="984" uly="763" lrx="1768" lry="816"/>
+<zone xml:id="OPOVO_015_z014" type="line" ulx="953" uly="799" lrx="1763" lry="846"/>
+<zone xml:id="OPOVO_015_z015" type="line" ulx="951" uly="834" lrx="1763" lry="887"/>
+<zone xml:id="OPOVO_015_z016" type="line" ulx="953" uly="871" lrx="1370" lry="932"/>
+<zone xml:id="OPOVO_015_z017" type="line" ulx="1375" uly="891" lrx="1727" lry="962"/>
+<zone xml:id="OPOVO_015_z018" type="line" ulx="320" uly="985" lrx="1511" lry="1050"/>
+<zone xml:id="OPOVO_015_z019" type="line" ulx="250" uly="1108" lrx="679" lry="1164"/>
+<zone xml:id="OPOVO_015_z020" type="line" ulx="73" uly="1164" lrx="876" lry="1249"/>
+<zone xml:id="OPOVO_015_z021" type="line" ulx="64" uly="1219" lrx="875" lry="1281"/>
+<zone xml:id="OPOVO_015_z022" type="line" ulx="63" uly="1264" lrx="875" lry="1320"/>
+<zone xml:id="OPOVO_015_z023" type="line" ulx="64" uly="1294" lrx="873" lry="1352"/>
+<zone xml:id="OPOVO_015_z024" type="line" ulx="71" uly="1334" lrx="871" lry="1390"/>
+<zone xml:id="OPOVO_015_z025" type="line" ulx="66" uly="1372" lrx="873" lry="1430"/>
+<zone xml:id="OPOVO_015_z026" type="line" ulx="66" uly="1402" lrx="870" lry="1458"/>
+<zone xml:id="OPOVO_015_z027" type="line" ulx="66" uly="1442" lrx="873" lry="1498"/>
+<zone xml:id="OPOVO_015_z028" type="line" ulx="69" uly="1478" lrx="873" lry="1530"/>
+<zone xml:id="OPOVO_015_z029" type="line" ulx="68" uly="1511" lrx="873" lry="1568"/>
+<zone xml:id="OPOVO_015_z030" type="line" ulx="68" uly="1551" lrx="875" lry="1599"/>
+<zone xml:id="OPOVO_015_z031" type="line" ulx="68" uly="1579" lrx="873" lry="1631"/>
+<zone xml:id="OPOVO_015_z032" type="line" ulx="68" uly="1621" lrx="871" lry="1672"/>
+<zone xml:id="OPOVO_015_z033" type="line" ulx="102" uly="1656" lrx="873" lry="1709"/>
+<zone xml:id="OPOVO_015_z034" type="line" ulx="63" uly="1684" lrx="873" lry="1745"/>
+<zone xml:id="OPOVO_015_z035" type="line" ulx="63" uly="1725" lrx="873" lry="1788"/>
+<zone xml:id="OPOVO_015_z036" type="line" ulx="66" uly="1762" lrx="338" lry="1810"/>
+<zone xml:id="OPOVO_015_z037" type="line" ulx="104" uly="1813" lrx="469" lry="1861"/>
+<zone xml:id="OPOVO_015_z038" type="line" ulx="97" uly="1843" lrx="871" lry="1903"/>
+<zone xml:id="OPOVO_015_z039" type="line" ulx="61" uly="1888" lrx="875" lry="1934"/>
+<zone xml:id="OPOVO_015_z040" type="line" ulx="61" uly="1921" lrx="873" lry="1974"/>
+<zone xml:id="OPOVO_015_z041" type="line" ulx="63" uly="1961" lrx="156" lry="2006"/>
+<zone xml:id="OPOVO_015_z042" type="line" ulx="101" uly="1996" lrx="875" lry="2051"/>
+<zone xml:id="OPOVO_015_z043" type="line" ulx="59" uly="2029" lrx="870" lry="2079"/>
+<zone xml:id="OPOVO_015_z044" type="line" ulx="58" uly="2067" lrx="873" lry="2114"/>
+<zone xml:id="OPOVO_015_z045" type="line" ulx="61" uly="2100" lrx="873" lry="2152"/>
+<zone xml:id="OPOVO_015_z046" type="line" ulx="61" uly="2137" lrx="875" lry="2190"/>
+<zone xml:id="OPOVO_015_z047" type="line" ulx="61" uly="2173" lrx="184" lry="2220"/>
+<zone xml:id="OPOVO_015_z048" type="line" ulx="92" uly="2203" lrx="873" lry="2261"/>
+<zone xml:id="OPOVO_015_z049" type="line" ulx="58" uly="2238" lrx="873" lry="2304"/>
+<zone xml:id="OPOVO_015_z050" type="line" ulx="59" uly="2273" lrx="300" lry="2328"/>
+<zone xml:id="OPOVO_015_z051" type="line" ulx="92" uly="2318" lrx="875" lry="2368"/>
+<zone xml:id="OPOVO_015_z052" type="line" ulx="58" uly="2349" lrx="871" lry="2406"/>
+<zone xml:id="OPOVO_015_z053" type="line" ulx="58" uly="2382" lrx="873" lry="2442"/>
+<zone xml:id="OPOVO_015_z054" type="line" ulx="58" uly="2424" lrx="868" lry="2485"/>
+<zone xml:id="OPOVO_015_z055" type="line" ulx="58" uly="2454" lrx="873" lry="2514"/>
+<zone xml:id="OPOVO_015_z056" type="line" ulx="56" uly="2495" lrx="870" lry="2557"/>
+<zone xml:id="OPOVO_015_z057" type="line" ulx="56" uly="2527" lrx="875" lry="2610"/>
+<zone xml:id="OPOVO_015_z058" type="line" ulx="951" uly="1113" lrx="1766" lry="1163"/>
+<zone xml:id="OPOVO_015_z059" type="line" ulx="951" uly="1156" lrx="1765" lry="1203"/>
+<zone xml:id="OPOVO_015_z060" type="line" ulx="953" uly="1191" lrx="1768" lry="1234"/>
+<zone xml:id="OPOVO_015_z061" type="line" ulx="951" uly="1226" lrx="1757" lry="1269"/>
+<zone xml:id="OPOVO_015_z062" type="line" ulx="949" uly="1261" lrx="1761" lry="1305"/>
+<zone xml:id="OPOVO_015_z063" type="line" ulx="951" uly="1299" lrx="1766" lry="1342"/>
+<zone xml:id="OPOVO_015_z064" type="line" ulx="951" uly="1332" lrx="1766" lry="1378"/>
+<zone xml:id="OPOVO_015_z065" type="line" ulx="949" uly="1370" lrx="1765" lry="1415"/>
+<zone xml:id="OPOVO_015_z066" type="line" ulx="949" uly="1405" lrx="1760" lry="1452"/>
+<zone xml:id="OPOVO_015_z067" type="line" ulx="949" uly="1440" lrx="1765" lry="1486"/>
+<zone xml:id="OPOVO_015_z068" type="line" ulx="949" uly="1476" lrx="1765" lry="1526"/>
+<zone xml:id="OPOVO_015_z069" type="line" ulx="949" uly="1511" lrx="1761" lry="1556"/>
+<zone xml:id="OPOVO_015_z070" type="line" ulx="949" uly="1544" lrx="1765" lry="1591"/>
+<zone xml:id="OPOVO_015_z071" type="line" ulx="949" uly="1581" lrx="1763" lry="1629"/>
+<zone xml:id="OPOVO_015_z072" type="line" ulx="949" uly="1617" lrx="1763" lry="1664"/>
+<zone xml:id="OPOVO_015_z073" type="line" ulx="948" uly="1649" lrx="1761" lry="1705"/>
+<zone xml:id="OPOVO_015_z074" type="line" ulx="949" uly="1689" lrx="1761" lry="1740"/>
+<zone xml:id="OPOVO_015_z075" type="line" ulx="949" uly="1725" lrx="1763" lry="1780"/>
+<zone xml:id="OPOVO_015_z076" type="line" ulx="951" uly="1757" lrx="1029" lry="1803"/>
+<zone xml:id="OPOVO_015_z077" type="line" ulx="984" uly="1783" lrx="1761" lry="1843"/>
+<zone xml:id="OPOVO_015_z078" type="line" ulx="951" uly="1833" lrx="1761" lry="1883"/>
+<zone xml:id="OPOVO_015_z079" type="line" ulx="946" uly="1863" lrx="1763" lry="1923"/>
+<zone xml:id="OPOVO_015_z080" type="line" ulx="949" uly="1898" lrx="1758" lry="1956"/>
+<zone xml:id="OPOVO_015_z081" type="line" ulx="949" uly="1938" lrx="1761" lry="1988"/>
+<zone xml:id="OPOVO_015_z082" type="line" ulx="949" uly="1973" lrx="1760" lry="2024"/>
+<zone xml:id="OPOVO_015_z083" type="line" ulx="949" uly="2007" lrx="1760" lry="2062"/>
+<zone xml:id="OPOVO_015_z084" type="line" ulx="949" uly="2046" lrx="1758" lry="2094"/>
+<zone xml:id="OPOVO_015_z085" type="line" ulx="949" uly="2082" lrx="1755" lry="2132"/>
+<zone xml:id="OPOVO_015_z086" type="line" ulx="949" uly="2117" lrx="1755" lry="2172"/>
+<zone xml:id="OPOVO_015_z087" type="line" ulx="951" uly="2152" lrx="1597" lry="2205"/>
+<zone xml:id="OPOVO_015_z088" type="line" ulx="986" uly="2187" lrx="1758" lry="2238"/>
+<zone xml:id="OPOVO_015_z089" type="line" ulx="951" uly="2220" lrx="1755" lry="2275"/>
+<zone xml:id="OPOVO_015_z090" type="line" ulx="953" uly="2260" lrx="1758" lry="2314"/>
+<zone xml:id="OPOVO_015_z091" type="line" ulx="951" uly="2296" lrx="1757" lry="2348"/>
+<zone xml:id="OPOVO_015_z092" type="line" ulx="951" uly="2331" lrx="1757" lry="2384"/>
+<zone xml:id="OPOVO_015_z093" type="line" ulx="953" uly="2369" lrx="1287" lry="2416"/>
+<zone xml:id="OPOVO_015_z094" type="line" ulx="988" uly="2402" lrx="1757" lry="2450"/>
+<zone xml:id="OPOVO_015_z095" type="line" ulx="951" uly="2434" lrx="1755" lry="2487"/>
+<zone xml:id="OPOVO_015_z096" type="line" ulx="951" uly="2477" lrx="1755" lry="2522"/>
+<zone xml:id="OPOVO_015_z097" type="line" ulx="951" uly="2514" lrx="1757" lry="2558"/>
+<zone xml:id="OPOVO_015_z098" type="line" ulx="951" uly="2543" lrx="1710" lry="2620"/>
+<zone xml:id="OPOVO_015_z099" type="line" ulx="836" uly="2718" lrx="994" lry="2779"/>
+</surface>
+<surface xml:id="OPOVO_016" ulx="0" uly="0" lrx="2892" lry="4320">
+<graphic url="OPOVO_016.tif" width="2892px" height="4320px"/>
+<zone xml:id="OPOVO_016_z001" type="line" ulx="1526" uly="194" lrx="1807" lry="288"/>
+<zone xml:id="OPOVO_016_z002" type="line" ulx="348" uly="232" lrx="415" lry="328"/>
+<zone xml:id="OPOVO_016_z003" type="line" ulx="396" uly="386" lrx="1531" lry="501"/>
+<zone xml:id="OPOVO_016_z004" type="line" ulx="345" uly="463" lrx="1524" lry="549"/>
+<zone xml:id="OPOVO_016_z005" type="line" ulx="345" uly="518" lrx="1526" lry="607"/>
+<zone xml:id="OPOVO_016_z006" type="line" ulx="345" uly="583" lrx="1524" lry="662"/>
+<zone xml:id="OPOVO_016_z007" type="line" ulx="345" uly="619" lrx="1521" lry="712"/>
+<zone xml:id="OPOVO_016_z008" type="line" ulx="348" uly="676" lrx="1524" lry="763"/>
+<zone xml:id="OPOVO_016_z009" type="line" ulx="345" uly="729" lrx="1524" lry="825"/>
+<zone xml:id="OPOVO_016_z010" type="line" ulx="345" uly="792" lrx="1521" lry="883"/>
+<zone xml:id="OPOVO_016_z011" type="line" ulx="345" uly="868" lrx="508" lry="933"/>
+<zone xml:id="OPOVO_016_z012" type="line" ulx="400" uly="885" lrx="1524" lry="984"/>
+<zone xml:id="OPOVO_016_z013" type="line" ulx="345" uly="943" lrx="1524" lry="1029"/>
+<zone xml:id="OPOVO_016_z014" type="line" ulx="348" uly="998" lrx="1526" lry="1092"/>
+<zone xml:id="OPOVO_016_z015" type="line" ulx="348" uly="1053" lrx="1524" lry="1135"/>
+<zone xml:id="OPOVO_016_z016" type="line" ulx="348" uly="1106" lrx="1526" lry="1188"/>
+<zone xml:id="OPOVO_016_z017" type="line" ulx="348" uly="1171" lrx="1130" lry="1248"/>
+<zone xml:id="OPOVO_016_z018" type="line" ulx="400" uly="1209" lrx="1526" lry="1298"/>
+<zone xml:id="OPOVO_016_z019" type="line" ulx="350" uly="1279" lrx="1528" lry="1356"/>
+<zone xml:id="OPOVO_016_z020" type="line" ulx="350" uly="1322" lrx="1526" lry="1401"/>
+<zone xml:id="OPOVO_016_z021" type="line" ulx="352" uly="1380" lrx="1531" lry="1459"/>
+<zone xml:id="OPOVO_016_z022" type="line" ulx="350" uly="1440" lrx="1526" lry="1519"/>
+<zone xml:id="OPOVO_016_z023" type="line" ulx="352" uly="1500" lrx="1528" lry="1569"/>
+<zone xml:id="OPOVO_016_z024" type="line" ulx="352" uly="1543" lrx="1528" lry="1620"/>
+<zone xml:id="OPOVO_016_z025" type="line" ulx="350" uly="1591" lrx="1264" lry="1680"/>
+<zone xml:id="OPOVO_016_z026" type="line" ulx="398" uly="1646" lrx="1526" lry="1723"/>
+<zone xml:id="OPOVO_016_z027" type="line" ulx="355" uly="1699" lrx="1528" lry="1780"/>
+<zone xml:id="OPOVO_016_z028" type="line" ulx="355" uly="1749" lrx="1528" lry="1828"/>
+<zone xml:id="OPOVO_016_z029" type="line" ulx="355" uly="1802" lrx="1528" lry="1881"/>
+<zone xml:id="OPOVO_016_z030" type="line" ulx="355" uly="1860" lrx="1528" lry="1944"/>
+<zone xml:id="OPOVO_016_z031" type="line" ulx="357" uly="1912" lrx="1526" lry="2001"/>
+<zone xml:id="OPOVO_016_z032" type="line" ulx="355" uly="1980" lrx="849" lry="2037"/>
+<zone xml:id="OPOVO_016_z033" type="line" ulx="405" uly="2001" lrx="1528" lry="2090"/>
+<zone xml:id="OPOVO_016_z034" type="line" ulx="355" uly="2066" lrx="1526" lry="2148"/>
+<zone xml:id="OPOVO_016_z035" type="line" ulx="357" uly="2121" lrx="1531" lry="2191"/>
+<zone xml:id="OPOVO_016_z036" type="line" ulx="355" uly="2172" lrx="1524" lry="2246"/>
+<zone xml:id="OPOVO_016_z037" type="line" ulx="355" uly="2227" lrx="1531" lry="2304"/>
+<zone xml:id="OPOVO_016_z038" type="line" ulx="355" uly="2280" lrx="597" lry="2359"/>
+<zone xml:id="OPOVO_016_z039" type="line" ulx="405" uly="2313" lrx="1531" lry="2404"/>
+<zone xml:id="OPOVO_016_z040" type="line" ulx="362" uly="2390" lrx="1531" lry="2462"/>
+<zone xml:id="OPOVO_016_z041" type="line" ulx="360" uly="2438" lrx="1531" lry="2520"/>
+<zone xml:id="OPOVO_016_z042" type="line" ulx="362" uly="2498" lrx="1531" lry="2565"/>
+<zone xml:id="OPOVO_016_z043" type="line" ulx="362" uly="2544" lrx="1531" lry="2616"/>
+<zone xml:id="OPOVO_016_z044" type="line" ulx="362" uly="2589" lrx="1531" lry="2673"/>
+<zone xml:id="OPOVO_016_z045" type="line" ulx="360" uly="2644" lrx="1528" lry="2724"/>
+<zone xml:id="OPOVO_016_z046" type="line" ulx="362" uly="2707" lrx="1531" lry="2774"/>
+<zone xml:id="OPOVO_016_z047" type="line" ulx="360" uly="2762" lrx="1533" lry="2824"/>
+<zone xml:id="OPOVO_016_z048" type="line" ulx="364" uly="2810" lrx="1531" lry="2877"/>
+<zone xml:id="OPOVO_016_z049" type="line" ulx="364" uly="2868" lrx="1531" lry="2928"/>
+<zone xml:id="OPOVO_016_z050" type="line" ulx="362" uly="2911" lrx="1531" lry="2980"/>
+<zone xml:id="OPOVO_016_z051" type="line" ulx="362" uly="2961" lrx="1531" lry="3038"/>
+<zone xml:id="OPOVO_016_z052" type="line" ulx="364" uly="3026" lrx="1533" lry="3088"/>
+<zone xml:id="OPOVO_016_z053" type="line" ulx="364" uly="3076" lrx="1531" lry="3148"/>
+<zone xml:id="OPOVO_016_z054" type="line" ulx="369" uly="3134" lrx="1528" lry="3211"/>
+<zone xml:id="OPOVO_016_z055" type="line" ulx="369" uly="3184" lrx="621" lry="3271"/>
+<zone xml:id="OPOVO_016_z056" type="line" ulx="717" uly="3350" lrx="1188" lry="3463"/>
+<zone xml:id="OPOVO_016_z057" type="line" ulx="424" uly="3475" lrx="1183" lry="3559"/>
+<zone xml:id="OPOVO_016_z058" type="line" ulx="424" uly="3532" lrx="1543" lry="3621"/>
+<zone xml:id="OPOVO_016_z059" type="line" ulx="374" uly="3585" lrx="1536" lry="3672"/>
+<zone xml:id="OPOVO_016_z060" type="line" ulx="374" uly="3648" lrx="1543" lry="3729"/>
+<zone xml:id="OPOVO_016_z061" type="line" ulx="376" uly="3696" lrx="1420" lry="3796"/>
+<zone xml:id="OPOVO_016_z062" type="line" ulx="1687" uly="355" lrx="2848" lry="465"/>
+<zone xml:id="OPOVO_016_z063" type="line" ulx="1639" uly="415" lrx="2844" lry="511"/>
+<zone xml:id="OPOVO_016_z064" type="line" ulx="1644" uly="468" lrx="2846" lry="573"/>
+<zone xml:id="OPOVO_016_z065" type="line" ulx="1644" uly="537" lrx="2193" lry="616"/>
+<zone xml:id="OPOVO_016_z066" type="line" ulx="1699" uly="573" lrx="2844" lry="676"/>
+<zone xml:id="OPOVO_016_z067" type="line" ulx="1639" uly="650" lrx="2169" lry="736"/>
+<zone xml:id="OPOVO_016_z068" type="line" ulx="1699" uly="686" lrx="2844" lry="789"/>
+<zone xml:id="OPOVO_016_z069" type="line" ulx="1641" uly="744" lrx="2841" lry="842"/>
+<zone xml:id="OPOVO_016_z070" type="line" ulx="1641" uly="801" lrx="2839" lry="892"/>
+<zone xml:id="OPOVO_016_z071" type="line" ulx="1644" uly="859" lrx="2841" lry="957"/>
+<zone xml:id="OPOVO_016_z072" type="line" ulx="1641" uly="912" lrx="2836" lry="1008"/>
+<zone xml:id="OPOVO_016_z073" type="line" ulx="1641" uly="972" lrx="2834" lry="1058"/>
+<zone xml:id="OPOVO_016_z074" type="line" ulx="1641" uly="1029" lrx="2834" lry="1118"/>
+<zone xml:id="OPOVO_016_z075" type="line" ulx="1641" uly="1077" lrx="2832" lry="1171"/>
+<zone xml:id="OPOVO_016_z076" type="line" ulx="1641" uly="1135" lrx="2832" lry="1231"/>
+<zone xml:id="OPOVO_016_z077" type="line" ulx="1641" uly="1192" lrx="2832" lry="1276"/>
+<zone xml:id="OPOVO_016_z078" type="line" ulx="1641" uly="1240" lrx="2832" lry="1334"/>
+<zone xml:id="OPOVO_016_z079" type="line" ulx="1641" uly="1293" lrx="2832" lry="1380"/>
+<zone xml:id="OPOVO_016_z080" type="line" ulx="1641" uly="1365" lrx="2832" lry="1437"/>
+<zone xml:id="OPOVO_016_z081" type="line" ulx="1641" uly="1406" lrx="2510" lry="1500"/>
+<zone xml:id="OPOVO_016_z082" type="line" ulx="1689" uly="1466" lrx="2834" lry="1552"/>
+<zone xml:id="OPOVO_016_z083" type="line" ulx="1641" uly="1512" lrx="2829" lry="1596"/>
+<zone xml:id="OPOVO_016_z084" type="line" ulx="1639" uly="1576" lrx="2832" lry="1656"/>
+<zone xml:id="OPOVO_016_z085" type="line" ulx="1639" uly="1651" lrx="1821" lry="1713"/>
+<zone xml:id="OPOVO_016_z086" type="line" ulx="1692" uly="1672" lrx="2829" lry="1754"/>
+<zone xml:id="OPOVO_016_z087" type="line" ulx="1639" uly="1742" lrx="2827" lry="1819"/>
+<zone xml:id="OPOVO_016_z088" type="line" ulx="1641" uly="1790" lrx="2820" lry="1872"/>
+<zone xml:id="OPOVO_016_z089" type="line" ulx="1639" uly="1843" lrx="2817" lry="1920"/>
+<zone xml:id="OPOVO_016_z090" type="line" ulx="1641" uly="1896" lrx="2829" lry="1972"/>
+<zone xml:id="OPOVO_016_z091" type="line" ulx="1639" uly="1953" lrx="2827" lry="2032"/>
+<zone xml:id="OPOVO_016_z092" type="line" ulx="1639" uly="2013" lrx="2352" lry="2080"/>
+<zone xml:id="OPOVO_016_z093" type="line" ulx="1692" uly="2052" lrx="2832" lry="2133"/>
+<zone xml:id="OPOVO_016_z094" type="line" ulx="1639" uly="2119" lrx="2832" lry="2193"/>
+<zone xml:id="OPOVO_016_z095" type="line" ulx="1648" uly="2167" lrx="2829" lry="2234"/>
+<zone xml:id="OPOVO_016_z096" type="line" ulx="1641" uly="2220" lrx="2829" lry="2313"/>
+<zone xml:id="OPOVO_016_z097" type="line" ulx="1641" uly="2282" lrx="2169" lry="2342"/>
+<zone xml:id="OPOVO_016_z098" type="line" ulx="1692" uly="2318" lrx="2832" lry="2407"/>
+<zone xml:id="OPOVO_016_z099" type="line" ulx="1644" uly="2385" lrx="2832" lry="2460"/>
+<zone xml:id="OPOVO_016_z100" type="line" ulx="1644" uly="2436" lrx="2829" lry="2512"/>
+<zone xml:id="OPOVO_016_z101" type="line" ulx="1646" uly="2496" lrx="2832" lry="2563"/>
+<zone xml:id="OPOVO_016_z102" type="line" ulx="1644" uly="2546" lrx="2832" lry="2616"/>
+<zone xml:id="OPOVO_016_z103" type="line" ulx="1644" uly="2604" lrx="2829" lry="2673"/>
+<zone xml:id="OPOVO_016_z104" type="line" ulx="1646" uly="2654" lrx="2832" lry="2728"/>
+<zone xml:id="OPOVO_016_z105" type="line" ulx="1646" uly="2707" lrx="2625" lry="2788"/>
+<zone xml:id="OPOVO_016_z106" type="line" ulx="1680" uly="2762" lrx="2832" lry="2841"/>
+<zone xml:id="OPOVO_016_z107" type="line" ulx="1646" uly="2817" lrx="2832" lry="2894"/>
+<zone xml:id="OPOVO_016_z108" type="line" ulx="1648" uly="2856" lrx="2832" lry="2947"/>
+<zone xml:id="OPOVO_016_z109" type="line" ulx="1646" uly="2908" lrx="2160" lry="2992"/>
+<zone xml:id="OPOVO_016_z110" type="line" ulx="1699" uly="2966" lrx="2834" lry="3057"/>
+<zone xml:id="OPOVO_016_z111" type="line" ulx="1651" uly="3019" lrx="2832" lry="3110"/>
+<zone xml:id="OPOVO_016_z112" type="line" ulx="1651" uly="3074" lrx="2832" lry="3168"/>
+<zone xml:id="OPOVO_016_z113" type="line" ulx="1653" uly="3127" lrx="2133" lry="3206"/>
+<zone xml:id="OPOVO_016_z114" type="line" ulx="1706" uly="3175" lrx="2832" lry="3271"/>
+<zone xml:id="OPOVO_016_z115" type="line" ulx="1651" uly="3242" lrx="2832" lry="3324"/>
+<zone xml:id="OPOVO_016_z116" type="line" ulx="1653" uly="3292" lrx="2834" lry="3379"/>
+<zone xml:id="OPOVO_016_z117" type="line" ulx="1658" uly="3345" lrx="2834" lry="3427"/>
+<zone xml:id="OPOVO_016_z118" type="line" ulx="1656" uly="3398" lrx="2832" lry="3487"/>
+<zone xml:id="OPOVO_016_z119" type="line" ulx="1656" uly="3446" lrx="2832" lry="3540"/>
+<zone xml:id="OPOVO_016_z120" type="line" ulx="1658" uly="3501" lrx="2834" lry="3592"/>
+<zone xml:id="OPOVO_016_z121" type="line" ulx="1660" uly="3554" lrx="2832" lry="3648"/>
+<zone xml:id="OPOVO_016_z122" type="line" ulx="1660" uly="3604" lrx="2836" lry="3696"/>
+<zone xml:id="OPOVO_016_z123" type="line" ulx="1660" uly="3664" lrx="2508" lry="3751"/>
+<zone xml:id="OPOVO_016_z124" type="line" ulx="1720" uly="3708" lrx="2839" lry="3828"/>
+<zone xml:id="OPOVO_016_z125" type="line" ulx="1509" uly="3924" lrx="1716" lry="4005"/>
+</surface>
+<surface xml:id="OPOVO_017" ulx="0" uly="0" lrx="2040" lry="3010">
+<graphic url="OPOVO_017.tif" width="2040px" height="3010px"/>
+<zone xml:id="OPOVO_017_z001" type="line" ulx="724" uly="157" lrx="1002" lry="225"/>
+<zone xml:id="OPOVO_017_z002" type="line" ulx="1701" uly="165" lrx="1733" lry="234"/>
+<zone xml:id="OPOVO_017_z003" type="line" ulx="33" uly="287" lrx="860" lry="347"/>
+<zone xml:id="OPOVO_017_z004" type="line" ulx="36" uly="324" lrx="853" lry="377"/>
+<zone xml:id="OPOVO_017_z005" type="line" ulx="38" uly="361" lrx="850" lry="423"/>
+<zone xml:id="OPOVO_017_z006" type="line" ulx="36" uly="403" lrx="850" lry="453"/>
+<zone xml:id="OPOVO_017_z007" type="line" ulx="35" uly="438" lrx="848" lry="496"/>
+<zone xml:id="OPOVO_017_z008" type="line" ulx="36" uly="474" lrx="853" lry="525"/>
+<zone xml:id="OPOVO_017_z009" type="line" ulx="36" uly="506" lrx="793" lry="566"/>
+<zone xml:id="OPOVO_017_z010" type="line" ulx="75" uly="548" lrx="851" lry="598"/>
+<zone xml:id="OPOVO_017_z011" type="line" ulx="38" uly="583" lrx="851" lry="645"/>
+<zone xml:id="OPOVO_017_z012" type="line" ulx="46" uly="623" lrx="311" lry="668"/>
+<zone xml:id="OPOVO_017_z013" type="line" ulx="78" uly="650" lrx="851" lry="704"/>
+<zone xml:id="OPOVO_017_z014" type="line" ulx="40" uly="690" lrx="851" lry="754"/>
+<zone xml:id="OPOVO_017_z015" type="line" ulx="41" uly="727" lrx="267" lry="777"/>
+<zone xml:id="OPOVO_017_z016" type="line" ulx="82" uly="759" lrx="856" lry="816"/>
+<zone xml:id="OPOVO_017_z017" type="line" ulx="41" uly="807" lrx="855" lry="851"/>
+<zone xml:id="OPOVO_017_z018" type="line" ulx="43" uly="839" lrx="851" lry="894"/>
+<zone xml:id="OPOVO_017_z019" type="line" ulx="45" uly="876" lrx="850" lry="928"/>
+<zone xml:id="OPOVO_017_z020" type="line" ulx="45" uly="909" lrx="850" lry="969"/>
+<zone xml:id="OPOVO_017_z021" type="line" ulx="45" uly="948" lrx="851" lry="1005"/>
+<zone xml:id="OPOVO_017_z022" type="line" ulx="45" uly="989" lrx="851" lry="1045"/>
+<zone xml:id="OPOVO_017_z023" type="line" ulx="45" uly="1026" lrx="190" lry="1075"/>
+<zone xml:id="OPOVO_017_z024" type="line" ulx="83" uly="1050" lrx="855" lry="1107"/>
+<zone xml:id="OPOVO_017_z025" type="line" ulx="46" uly="1090" lrx="855" lry="1148"/>
+<zone xml:id="OPOVO_017_z026" type="line" ulx="46" uly="1130" lrx="165" lry="1180"/>
+<zone xml:id="OPOVO_017_z027" type="line" ulx="83" uly="1157" lrx="858" lry="1222"/>
+<zone xml:id="OPOVO_017_z028" type="line" ulx="46" uly="1204" lrx="856" lry="1262"/>
+<zone xml:id="OPOVO_017_z029" type="line" ulx="46" uly="1244" lrx="476" lry="1292"/>
+<zone xml:id="OPOVO_017_z030" type="line" ulx="87" uly="1275" lrx="856" lry="1331"/>
+<zone xml:id="OPOVO_017_z031" type="line" ulx="48" uly="1314" lrx="855" lry="1359"/>
+<zone xml:id="OPOVO_017_z032" type="line" ulx="51" uly="1352" lrx="855" lry="1397"/>
+<zone xml:id="OPOVO_017_z033" type="line" ulx="53" uly="1387" lrx="856" lry="1436"/>
+<zone xml:id="OPOVO_017_z034" type="line" ulx="55" uly="1426" lrx="257" lry="1466"/>
+<zone xml:id="OPOVO_017_z035" type="line" ulx="88" uly="1449" lrx="856" lry="1510"/>
+<zone xml:id="OPOVO_017_z036" type="line" ulx="55" uly="1494" lrx="858" lry="1545"/>
+<zone xml:id="OPOVO_017_z037" type="line" ulx="53" uly="1525" lrx="858" lry="1576"/>
+<zone xml:id="OPOVO_017_z038" type="line" ulx="53" uly="1566" lrx="856" lry="1615"/>
+<zone xml:id="OPOVO_017_z039" type="line" ulx="53" uly="1598" lrx="570" lry="1647"/>
+<zone xml:id="OPOVO_017_z040" type="line" ulx="95" uly="1632" lrx="860" lry="1682"/>
+<zone xml:id="OPOVO_017_z041" type="line" ulx="56" uly="1672" lrx="860" lry="1724"/>
+<zone xml:id="OPOVO_017_z042" type="line" ulx="56" uly="1712" lrx="860" lry="1755"/>
+<zone xml:id="OPOVO_017_z043" type="line" ulx="58" uly="1752" lrx="609" lry="1794"/>
+<zone xml:id="OPOVO_017_z044" type="line" ulx="92" uly="1779" lrx="858" lry="1826"/>
+<zone xml:id="OPOVO_017_z045" type="line" ulx="56" uly="1819" lrx="860" lry="1866"/>
+<zone xml:id="OPOVO_017_z046" type="line" ulx="60" uly="1859" lrx="858" lry="1902"/>
+<zone xml:id="OPOVO_017_z047" type="line" ulx="55" uly="1892" lrx="856" lry="1933"/>
+<zone xml:id="OPOVO_017_z048" type="line" ulx="55" uly="1926" lrx="860" lry="1973"/>
+<zone xml:id="OPOVO_017_z049" type="line" ulx="58" uly="1966" lrx="861" lry="2004"/>
+<zone xml:id="OPOVO_017_z050" type="line" ulx="55" uly="1999" lrx="861" lry="2045"/>
+<zone xml:id="OPOVO_017_z051" type="line" ulx="55" uly="2036" lrx="860" lry="2078"/>
+<zone xml:id="OPOVO_017_z052" type="line" ulx="53" uly="2071" lrx="863" lry="2117"/>
+<zone xml:id="OPOVO_017_z053" type="line" ulx="55" uly="2107" lrx="475" lry="2153"/>
+<zone xml:id="OPOVO_017_z054" type="line" ulx="66" uly="2133" lrx="866" lry="2185"/>
+<zone xml:id="OPOVO_017_z055" type="line" ulx="53" uly="2177" lrx="865" lry="2229"/>
+<zone xml:id="OPOVO_017_z056" type="line" ulx="55" uly="2212" lrx="388" lry="2259"/>
+<zone xml:id="OPOVO_017_z057" type="line" ulx="92" uly="2242" lrx="863" lry="2294"/>
+<zone xml:id="OPOVO_017_z058" type="line" ulx="56" uly="2285" lrx="863" lry="2331"/>
+<zone xml:id="OPOVO_017_z059" type="line" ulx="56" uly="2324" lrx="865" lry="2369"/>
+<zone xml:id="OPOVO_017_z060" type="line" ulx="55" uly="2359" lrx="237" lry="2409"/>
+<zone xml:id="OPOVO_017_z061" type="line" ulx="93" uly="2392" lrx="865" lry="2436"/>
+<zone xml:id="OPOVO_017_z062" type="line" ulx="56" uly="2423" lrx="865" lry="2483"/>
+<zone xml:id="OPOVO_017_z063" type="line" ulx="58" uly="2466" lrx="865" lry="2511"/>
+<zone xml:id="OPOVO_017_z064" type="line" ulx="56" uly="2503" lrx="863" lry="2546"/>
+<zone xml:id="OPOVO_017_z065" type="line" ulx="60" uly="2536" lrx="876" lry="2612"/>
+<zone xml:id="OPOVO_017_z066" type="line" ulx="922" uly="295" lrx="1738" lry="346"/>
+<zone xml:id="OPOVO_017_z067" type="line" ulx="925" uly="329" lrx="1738" lry="379"/>
+<zone xml:id="OPOVO_017_z068" type="line" ulx="925" uly="372" lrx="1735" lry="416"/>
+<zone xml:id="OPOVO_017_z069" type="line" ulx="925" uly="409" lrx="1737" lry="458"/>
+<zone xml:id="OPOVO_017_z070" type="line" ulx="925" uly="443" lrx="1735" lry="489"/>
+<zone xml:id="OPOVO_017_z071" type="line" ulx="925" uly="479" lrx="1738" lry="525"/>
+<zone xml:id="OPOVO_017_z072" type="line" ulx="925" uly="513" lrx="1740" lry="563"/>
+<zone xml:id="OPOVO_017_z073" type="line" ulx="927" uly="555" lrx="1737" lry="602"/>
+<zone xml:id="OPOVO_017_z074" type="line" ulx="925" uly="586" lrx="1318" lry="637"/>
+<zone xml:id="OPOVO_017_z075" type="line" ulx="960" uly="627" lrx="1735" lry="672"/>
+<zone xml:id="OPOVO_017_z076" type="line" ulx="925" uly="660" lrx="1733" lry="712"/>
+<zone xml:id="OPOVO_017_z077" type="line" ulx="925" uly="698" lrx="1742" lry="744"/>
+<zone xml:id="OPOVO_017_z078" type="line" ulx="923" uly="734" lrx="1738" lry="780"/>
+<zone xml:id="OPOVO_017_z079" type="line" ulx="923" uly="774" lrx="1747" lry="821"/>
+<zone xml:id="OPOVO_017_z080" type="line" ulx="928" uly="809" lrx="1740" lry="856"/>
+<zone xml:id="OPOVO_017_z081" type="line" ulx="925" uly="842" lrx="1738" lry="894"/>
+<zone xml:id="OPOVO_017_z082" type="line" ulx="927" uly="882" lrx="1740" lry="931"/>
+<zone xml:id="OPOVO_017_z083" type="line" ulx="928" uly="923" lrx="1035" lry="969"/>
+<zone xml:id="OPOVO_017_z084" type="line" ulx="963" uly="944" lrx="1743" lry="1003"/>
+<zone xml:id="OPOVO_017_z085" type="line" ulx="928" uly="988" lrx="1740" lry="1041"/>
+<zone xml:id="OPOVO_017_z086" type="line" ulx="928" uly="1026" lrx="1742" lry="1078"/>
+<zone xml:id="OPOVO_017_z087" type="line" ulx="927" uly="1063" lrx="1447" lry="1108"/>
+<zone xml:id="OPOVO_017_z088" type="line" ulx="962" uly="1100" lrx="1738" lry="1148"/>
+<zone xml:id="OPOVO_017_z089" type="line" ulx="927" uly="1132" lrx="1343" lry="1182"/>
+<zone xml:id="OPOVO_017_z090" type="line" ulx="963" uly="1162" lrx="1740" lry="1220"/>
+<zone xml:id="OPOVO_017_z091" type="line" ulx="927" uly="1207" lrx="1738" lry="1260"/>
+<zone xml:id="OPOVO_017_z092" type="line" ulx="927" uly="1240" lrx="1390" lry="1297"/>
+<zone xml:id="OPOVO_017_z093" type="line" ulx="963" uly="1272" lrx="1735" lry="1326"/>
+<zone xml:id="OPOVO_017_z094" type="line" ulx="927" uly="1314" lrx="1486" lry="1362"/>
+<zone xml:id="OPOVO_017_z095" type="line" ulx="962" uly="1342" lrx="1738" lry="1396"/>
+<zone xml:id="OPOVO_017_z096" type="line" ulx="928" uly="1384" lrx="1737" lry="1441"/>
+<zone xml:id="OPOVO_017_z097" type="line" ulx="928" uly="1424" lrx="1738" lry="1469"/>
+<zone xml:id="OPOVO_017_z098" type="line" ulx="930" uly="1461" lrx="1738" lry="1503"/>
+<zone xml:id="OPOVO_017_z099" type="line" ulx="930" uly="1496" lrx="1740" lry="1545"/>
+<zone xml:id="OPOVO_017_z100" type="line" ulx="930" uly="1533" lrx="1742" lry="1578"/>
+<zone xml:id="OPOVO_017_z101" type="line" ulx="930" uly="1563" lrx="1738" lry="1613"/>
+<zone xml:id="OPOVO_017_z102" type="line" ulx="932" uly="1603" lrx="1742" lry="1653"/>
+<zone xml:id="OPOVO_017_z103" type="line" ulx="930" uly="1640" lrx="1738" lry="1685"/>
+<zone xml:id="OPOVO_017_z104" type="line" ulx="930" uly="1673" lrx="1740" lry="1720"/>
+<zone xml:id="OPOVO_017_z105" type="line" ulx="932" uly="1715" lrx="1164" lry="1754"/>
+<zone xml:id="OPOVO_017_z106" type="line" ulx="952" uly="1737" lrx="1738" lry="1799"/>
+<zone xml:id="OPOVO_017_z107" type="line" ulx="932" uly="1782" lrx="1738" lry="1826"/>
+<zone xml:id="OPOVO_017_z108" type="line" ulx="932" uly="1816" lrx="1494" lry="1864"/>
+<zone xml:id="OPOVO_017_z109" type="line" ulx="967" uly="1856" lrx="1740" lry="1902"/>
+<zone xml:id="OPOVO_017_z110" type="line" ulx="933" uly="1884" lrx="1497" lry="1943"/>
+<zone xml:id="OPOVO_017_z111" type="line" ulx="967" uly="1924" lrx="1740" lry="1969"/>
+<zone xml:id="OPOVO_017_z112" type="line" ulx="933" uly="1964" lrx="1738" lry="2006"/>
+<zone xml:id="OPOVO_017_z113" type="line" ulx="933" uly="1998" lrx="1738" lry="2050"/>
+<zone xml:id="OPOVO_017_z114" type="line" ulx="940" uly="2098" lrx="1740" lry="2158"/>
+<zone xml:id="OPOVO_017_z115" type="line" ulx="970" uly="2143" lrx="1740" lry="2197"/>
+<zone xml:id="OPOVO_017_z116" type="line" ulx="970" uly="2175" lrx="1740" lry="2234"/>
+<zone xml:id="OPOVO_017_z117" type="line" ulx="972" uly="2210" lrx="1738" lry="2265"/>
+<zone xml:id="OPOVO_017_z118" type="line" ulx="972" uly="2254" lrx="1738" lry="2297"/>
+<zone xml:id="OPOVO_017_z119" type="line" ulx="1010" uly="2290" lrx="1740" lry="2337"/>
+<zone xml:id="OPOVO_017_z120" type="line" ulx="975" uly="2319" lrx="1738" lry="2376"/>
+<zone xml:id="OPOVO_017_z121" type="line" ulx="975" uly="2359" lrx="1740" lry="2408"/>
+<zone xml:id="OPOVO_017_z122" type="line" ulx="977" uly="2396" lrx="1740" lry="2448"/>
+<zone xml:id="OPOVO_017_z123" type="line" ulx="975" uly="2433" lrx="1740" lry="2481"/>
+<zone xml:id="OPOVO_017_z124" type="line" ulx="975" uly="2468" lrx="1740" lry="2520"/>
+<zone xml:id="OPOVO_017_z125" type="line" ulx="973" uly="2498" lrx="1740" lry="2563"/>
+<zone xml:id="OPOVO_017_z126" type="line" ulx="972" uly="2541" lrx="1524" lry="2627"/>
+<zone xml:id="OPOVO_017_z127" type="line" ulx="821" uly="2663" lrx="975" lry="2719"/>
+</surface>
+<surface xml:id="OPOVO_018" ulx="0" uly="0" lrx="2856" lry="4256">
+<graphic url="OPOVO_018.tif" width="2856px" height="4256px"/>
+<zone xml:id="OPOVO_018_z001" type="line" ulx="383" uly="200" lrx="435" lry="262"/>
+<zone xml:id="OPOVO_018_z002" type="line" ulx="1403" uly="122" lrx="1467" lry="215"/>
+<zone xml:id="OPOVO_018_z003" type="line" ulx="371" uly="328" lrx="1533" lry="439"/>
+<zone xml:id="OPOVO_018_z004" type="line" ulx="373" uly="397" lrx="1512" lry="494"/>
+<zone xml:id="OPOVO_018_z005" type="line" ulx="373" uly="477" lrx="747" lry="548"/>
+<zone xml:id="OPOVO_018_z006" type="line" ulx="423" uly="494" lrx="1528" lry="602"/>
+<zone xml:id="OPOVO_018_z007" type="line" ulx="373" uly="543" lrx="1528" lry="650"/>
+<zone xml:id="OPOVO_018_z008" type="line" ulx="371" uly="610" lrx="1526" lry="704"/>
+<zone xml:id="OPOVO_018_z009" type="line" ulx="371" uly="680" lrx="541" lry="749"/>
+<zone xml:id="OPOVO_018_z010" type="line" ulx="423" uly="706" lrx="1530" lry="808"/>
+<zone xml:id="OPOVO_018_z011" type="line" ulx="371" uly="763" lrx="1526" lry="853"/>
+<zone xml:id="OPOVO_018_z012" type="line" ulx="373" uly="829" lrx="1523" lry="917"/>
+<zone xml:id="OPOVO_018_z013" type="line" ulx="373" uly="874" lrx="1528" lry="962"/>
+<zone xml:id="OPOVO_018_z014" type="line" ulx="373" uly="929" lrx="1528" lry="1021"/>
+<zone xml:id="OPOVO_018_z015" type="line" ulx="373" uly="990" lrx="1526" lry="1066"/>
+<zone xml:id="OPOVO_018_z016" type="line" ulx="371" uly="1054" lrx="887" lry="1111"/>
+<zone xml:id="OPOVO_018_z017" type="line" ulx="421" uly="1085" lrx="1500" lry="1184"/>
+<zone xml:id="OPOVO_018_z018" type="line" ulx="764" uly="1253" lrx="1147" lry="1350"/>
+<zone xml:id="OPOVO_018_z019" type="line" ulx="376" uly="1385" lrx="1528" lry="1473"/>
+<zone xml:id="OPOVO_018_z020" type="line" ulx="596" uly="1468" lrx="1301" lry="1534"/>
+<zone xml:id="OPOVO_018_z021" type="line" ulx="435" uly="1553" lrx="1528" lry="1640"/>
+<zone xml:id="OPOVO_018_z022" type="line" ulx="378" uly="1614" lrx="1523" lry="1683"/>
+<zone xml:id="OPOVO_018_z023" type="line" ulx="376" uly="1662" lrx="1519" lry="1735"/>
+<zone xml:id="OPOVO_018_z024" type="line" ulx="380" uly="1728" lrx="1523" lry="1789"/>
+<zone xml:id="OPOVO_018_z025" type="line" ulx="380" uly="1773" lrx="1523" lry="1837"/>
+<zone xml:id="OPOVO_018_z026" type="line" ulx="378" uly="1827" lrx="1521" lry="1893"/>
+<zone xml:id="OPOVO_018_z027" type="line" ulx="378" uly="1877" lrx="1521" lry="1936"/>
+<zone xml:id="OPOVO_018_z028" type="line" ulx="378" uly="1919" lrx="1521" lry="1988"/>
+<zone xml:id="OPOVO_018_z029" type="line" ulx="378" uly="1974" lrx="1521" lry="2042"/>
+<zone xml:id="OPOVO_018_z030" type="line" ulx="378" uly="2031" lrx="1523" lry="2097"/>
+<zone xml:id="OPOVO_018_z031" type="line" ulx="380" uly="2073" lrx="1521" lry="2142"/>
+<zone xml:id="OPOVO_018_z032" type="line" ulx="380" uly="2132" lrx="1521" lry="2201"/>
+<zone xml:id="OPOVO_018_z033" type="line" ulx="383" uly="2175" lrx="1516" lry="2255"/>
+<zone xml:id="OPOVO_018_z034" type="line" ulx="380" uly="2236" lrx="1521" lry="2295"/>
+<zone xml:id="OPOVO_018_z035" type="line" ulx="380" uly="2288" lrx="1504" lry="2362"/>
+<zone xml:id="OPOVO_018_z036" type="line" ulx="380" uly="2333" lrx="1516" lry="2409"/>
+<zone xml:id="OPOVO_018_z037" type="line" ulx="383" uly="2385" lrx="1521" lry="2459"/>
+<zone xml:id="OPOVO_018_z038" type="line" ulx="383" uly="2440" lrx="1519" lry="2503"/>
+<zone xml:id="OPOVO_018_z039" type="line" ulx="383" uly="2489" lrx="1521" lry="2558"/>
+<zone xml:id="OPOVO_018_z040" type="line" ulx="383" uly="2544" lrx="1521" lry="2622"/>
+<zone xml:id="OPOVO_018_z041" type="line" ulx="383" uly="2593" lrx="1523" lry="2667"/>
+<zone xml:id="OPOVO_018_z042" type="line" ulx="383" uly="2645" lrx="1523" lry="2714"/>
+<zone xml:id="OPOVO_018_z043" type="line" ulx="383" uly="2686" lrx="1526" lry="2771"/>
+<zone xml:id="OPOVO_018_z044" type="line" ulx="383" uly="2735" lrx="1523" lry="2827"/>
+<zone xml:id="OPOVO_018_z045" type="line" ulx="385" uly="2797" lrx="1523" lry="2872"/>
+<zone xml:id="OPOVO_018_z046" type="line" ulx="385" uly="2849" lrx="1521" lry="2924"/>
+<zone xml:id="OPOVO_018_z047" type="line" ulx="388" uly="2891" lrx="1526" lry="2986"/>
+<zone xml:id="OPOVO_018_z048" type="line" ulx="388" uly="2946" lrx="1519" lry="3033"/>
+<zone xml:id="OPOVO_018_z049" type="line" ulx="388" uly="3005" lrx="1530" lry="3085"/>
+<zone xml:id="OPOVO_018_z050" type="line" ulx="388" uly="3052" lrx="1528" lry="3139"/>
+<zone xml:id="OPOVO_018_z051" type="line" ulx="388" uly="3092" lrx="1528" lry="3196"/>
+<zone xml:id="OPOVO_018_z052" type="line" ulx="390" uly="3151" lrx="1526" lry="3236"/>
+<zone xml:id="OPOVO_018_z053" type="line" ulx="390" uly="3199" lrx="1526" lry="3291"/>
+<zone xml:id="OPOVO_018_z054" type="line" ulx="390" uly="3253" lrx="1526" lry="3340"/>
+<zone xml:id="OPOVO_018_z055" type="line" ulx="392" uly="3303" lrx="1528" lry="3402"/>
+<zone xml:id="OPOVO_018_z056" type="line" ulx="392" uly="3350" lrx="1523" lry="3449"/>
+<zone xml:id="OPOVO_018_z057" type="line" ulx="392" uly="3392" lrx="1528" lry="3494"/>
+<zone xml:id="OPOVO_018_z058" type="line" ulx="1528" uly="115" lrx="1803" lry="200"/>
+<zone xml:id="OPOVO_018_z059" type="line" ulx="392" uly="3449" lrx="1533" lry="3553"/>
+<zone xml:id="OPOVO_018_z060" type="line" ulx="395" uly="3499" lrx="1535" lry="3608"/>
+<zone xml:id="OPOVO_018_z061" type="line" ulx="392" uly="3546" lrx="1538" lry="3695"/>
+<zone xml:id="OPOVO_018_z062" type="line" ulx="1635" uly="274" lrx="2827" lry="383"/>
+<zone xml:id="OPOVO_018_z063" type="line" ulx="1656" uly="323" lrx="2825" lry="442"/>
+<zone xml:id="OPOVO_018_z064" type="line" ulx="1642" uly="385" lrx="2822" lry="487"/>
+<zone xml:id="OPOVO_018_z065" type="line" ulx="1639" uly="442" lrx="2820" lry="546"/>
+<zone xml:id="OPOVO_018_z066" type="line" ulx="1642" uly="498" lrx="2818" lry="605"/>
+<zone xml:id="OPOVO_018_z067" type="line" ulx="1637" uly="558" lrx="2820" lry="659"/>
+<zone xml:id="OPOVO_018_z068" type="line" ulx="1639" uly="612" lrx="2820" lry="706"/>
+<zone xml:id="OPOVO_018_z069" type="line" ulx="1637" uly="676" lrx="2820" lry="761"/>
+<zone xml:id="OPOVO_018_z070" type="line" ulx="1639" uly="728" lrx="2818" lry="822"/>
+<zone xml:id="OPOVO_018_z071" type="line" ulx="1637" uly="789" lrx="2815" lry="874"/>
+<zone xml:id="OPOVO_018_z072" type="line" ulx="1632" uly="837" lrx="2815" lry="931"/>
+<zone xml:id="OPOVO_018_z073" type="line" ulx="1632" uly="893" lrx="2815" lry="988"/>
+<zone xml:id="OPOVO_018_z074" type="line" ulx="1632" uly="952" lrx="2813" lry="1040"/>
+<zone xml:id="OPOVO_018_z075" type="line" ulx="1632" uly="1007" lrx="2813" lry="1092"/>
+<zone xml:id="OPOVO_018_z076" type="line" ulx="1630" uly="1059" lrx="2813" lry="1149"/>
+<zone xml:id="OPOVO_018_z077" type="line" ulx="1630" uly="1120" lrx="2815" lry="1201"/>
+<zone xml:id="OPOVO_018_z078" type="line" ulx="1630" uly="1172" lrx="2813" lry="1262"/>
+<zone xml:id="OPOVO_018_z079" type="line" ulx="1632" uly="1231" lrx="2811" lry="1314"/>
+<zone xml:id="OPOVO_018_z080" type="line" ulx="1630" uly="1288" lrx="2811" lry="1369"/>
+<zone xml:id="OPOVO_018_z081" type="line" ulx="1630" uly="1340" lrx="2813" lry="1423"/>
+<zone xml:id="OPOVO_018_z082" type="line" ulx="1627" uly="1395" lrx="2811" lry="1475"/>
+<zone xml:id="OPOVO_018_z083" type="line" ulx="1627" uly="1447" lrx="2808" lry="1527"/>
+<zone xml:id="OPOVO_018_z084" type="line" ulx="1627" uly="1508" lrx="2806" lry="1577"/>
+<zone xml:id="OPOVO_018_z085" type="line" ulx="1627" uly="1569" lrx="2808" lry="1638"/>
+<zone xml:id="OPOVO_018_z086" type="line" ulx="1630" uly="1619" lrx="2808" lry="1688"/>
+<zone xml:id="OPOVO_018_z087" type="line" ulx="1627" uly="1671" lrx="2803" lry="1749"/>
+<zone xml:id="OPOVO_018_z088" type="line" ulx="1627" uly="1733" lrx="2806" lry="1792"/>
+<zone xml:id="OPOVO_018_z089" type="line" ulx="1627" uly="1775" lrx="2808" lry="1846"/>
+<zone xml:id="OPOVO_018_z090" type="line" ulx="1627" uly="1827" lrx="2806" lry="1910"/>
+<zone xml:id="OPOVO_018_z091" type="line" ulx="1627" uly="1882" lrx="2806" lry="1955"/>
+<zone xml:id="OPOVO_018_z092" type="line" ulx="1627" uly="1943" lrx="2803" lry="2009"/>
+<zone xml:id="OPOVO_018_z093" type="line" ulx="1625" uly="1997" lrx="2808" lry="2061"/>
+<zone xml:id="OPOVO_018_z094" type="line" ulx="1627" uly="2049" lrx="2806" lry="2113"/>
+<zone xml:id="OPOVO_018_z095" type="line" ulx="1627" uly="2094" lrx="2806" lry="2182"/>
+<zone xml:id="OPOVO_018_z096" type="line" ulx="1630" uly="2151" lrx="2806" lry="2234"/>
+<zone xml:id="OPOVO_018_z097" type="line" ulx="1627" uly="2206" lrx="2801" lry="2279"/>
+<zone xml:id="OPOVO_018_z098" type="line" ulx="1632" uly="2260" lrx="2808" lry="2331"/>
+<zone xml:id="OPOVO_018_z099" type="line" ulx="1630" uly="2314" lrx="2811" lry="2385"/>
+<zone xml:id="OPOVO_018_z100" type="line" ulx="1630" uly="2364" lrx="2806" lry="2449"/>
+<zone xml:id="OPOVO_018_z101" type="line" ulx="1632" uly="2418" lrx="2806" lry="2496"/>
+<zone xml:id="OPOVO_018_z102" type="line" ulx="1632" uly="2468" lrx="2803" lry="2553"/>
+<zone xml:id="OPOVO_018_z103" type="line" ulx="1635" uly="2515" lrx="2803" lry="2610"/>
+<zone xml:id="OPOVO_018_z104" type="line" ulx="1635" uly="2574" lrx="2796" lry="2664"/>
+<zone xml:id="OPOVO_018_z105" type="line" ulx="1635" uly="2629" lrx="2806" lry="2719"/>
+<zone xml:id="OPOVO_018_z106" type="line" ulx="1689" uly="2678" lrx="2803" lry="2773"/>
+<zone xml:id="OPOVO_018_z107" type="line" ulx="1635" uly="2728" lrx="2796" lry="2825"/>
+<zone xml:id="OPOVO_018_z108" type="line" ulx="1639" uly="2785" lrx="2801" lry="2882"/>
+<zone xml:id="OPOVO_018_z109" type="line" ulx="1637" uly="2839" lrx="2803" lry="2931"/>
+<zone xml:id="OPOVO_018_z110" type="line" ulx="1637" uly="2886" lrx="2801" lry="2983"/>
+<zone xml:id="OPOVO_018_z111" type="line" ulx="1637" uly="2936" lrx="2396" lry="3047"/>
+<zone xml:id="OPOVO_018_z112" type="line" ulx="1691" uly="3035" lrx="1859" lry="3099"/>
+<zone xml:id="OPOVO_018_z113" type="line" ulx="1997" uly="3118" lrx="2472" lry="3215"/>
+<zone xml:id="OPOVO_018_z114" type="line" ulx="1691" uly="3232" lrx="2806" lry="3336"/>
+<zone xml:id="OPOVO_018_z115" type="line" ulx="1642" uly="3279" lrx="2792" lry="3390"/>
+<zone xml:id="OPOVO_018_z116" type="line" ulx="1642" uly="3340" lrx="2801" lry="3442"/>
+<zone xml:id="OPOVO_018_z117" type="line" ulx="1642" uly="3392" lrx="2186" lry="3489"/>
+<zone xml:id="OPOVO_018_z118" type="line" ulx="2210" uly="3475" lrx="2673" lry="3558"/>
+<zone xml:id="OPOVO_018_z119" type="line" ulx="1592" uly="3596" lrx="2796" lry="3728"/>
+<zone xml:id="OPOVO_018_z120" type="line" ulx="1485" uly="3820" lrx="1717" lry="3913"/>
+</surface>
+</facsimile>
+<text>
+<front>
+<pb n="1" facs="#OPOVO_015"/>
+<titlePage type="masthead">
+<docEdition rendition="#c"><lb n="1" facs="#OPOVO_015_z003"/><num type="issue" value="1">N. 1.</num> <placeName ref="lug:piratini">PIRATINI</placeName>, <date when="1838-09-01">SABBADO 1 DE SETEMBRO DE 1838</date>. <num type="volume" value="1">V. I.</num>
+</docEdition>
+<milestone unit="rule" rendition="#rule"/>
+<docTitle><titlePart type="main" rendition="#c #title">O POVO.</titlePart>
+<titlePart type="sub" rendition="#c #it #caps"><lb n="2" facs="#OPOVO_015_z007"/>JORNAL POLITICO, LITTERARIO, E MINISTERIAL DA REPUBLICA RIO GRANDENSE.
+</titlePart></docTitle>
+<milestone unit="rule" rendition="#rule"/>
+<docImprint rendition="#box"><cb n="1"/><lb n="3" facs="#OPOVO_015_z008"/>Este Periodico <choice><orig>he</orig><reg>é</reg></choice> propriedade do Governo. Se pu<pc force="weak">-</pc><lb n="4" facs="#OPOVO_015_z009" break="no"/>blica na 4.ª feira e Sabbado de cada Semana. Vende-<lb n="5" facs="#OPOVO_015_z010" break="no"/>se em <placeName ref="lug:piratini">Piratini</placeName> na Caza do Redactor, onde tambem
+<lb n="6" facs="#OPOVO_015_z011"/>se recebem Assignaturas á 4$000 rs. em prata cada
+<lb n="7" facs="#OPOVO_015_z012"/>Semestre, pagos adiantados. “ Folhas avulsas 80rs.
+</docImprint>
+<epigraph rendition="#it"><cit><quote><cb n="2"/><lb n="8" facs="#OPOVO_015_z013"/>O poder que dirige a <choice><orig>revoluçaó</orig><reg>revolução</reg></choice>, tem que prepa<pc force="weak">-</pc><lb n="9" facs="#OPOVO_015_z014" break="no"/>rar os animos dos <choice><orig>Cidadaós</orig><reg>Cidadãos</reg></choice> aos Sentimentos de fra<pc force="weak">-</pc><lb n="10" facs="#OPOVO_015_z015" break="no"/>ternidade, de modestia, de igualdade e desinteressado
+<lb n="11" facs="#OPOVO_015_z016"/>e ardente amor da Patria.
+</quote><bibl rendition="#right"><lb n="12" facs="#OPOVO_015_z017"/><title ref="org:giovine_italia">Joven Italia</title>. Vol. V.
+</bibl></cit></epigraph>
+<docImprint rendition="#c #caps #span"><lb n="13" facs="#OPOVO_015_z018"/><placeName ref="lug:piratini">PIRATINI</placeName>, <orgName ref="org:typographia_republicana">TYPOGRAPHIA REPUBLICANA RIO-GRANDENSE</orgName>: <date when="1838">ANNO DE 1838</date>.
+</docImprint>
+<milestone unit="rule" rendition="#rule"/>
+</titlePage>
+</front>
+<body>
+<div type="article" subtype="prospectus">
+<head rendition="#c #spaced"><cb n="1"/><lb n="14" facs="#OPOVO_015_z019"/>PROSPECTO.
+</head>
+<p><quote rendition="#runningQuotes"><lb n="15" facs="#OPOVO_015_z020"/><pc type="quote" subtype="running">"</pc>Para chegar da tyrania á Liberdade, <choice><orig>he</orig><reg>é</reg></choice> mister
+<lb n="16" facs="#OPOVO_015_z021"/><pc type="quote" subtype="running">"</pc>valer-se de medidas, incompativeis com a Liberda<pc force="weak">-</pc><lb n="17" facs="#OPOVO_015_z022" break="no"/><pc type="quote" subtype="running">"</pc>de regular, e permanente. Aquelle tempo de trans<pc force="weak">-</pc><lb n="18" facs="#OPOVO_015_z023" break="no"/><pc type="quote" subtype="running">"</pc>to <choice><orig>naó</orig><reg>não</reg></choice> pode ser de Liberdade. O Poder que go<pc force="weak">-</pc><lb n="19" facs="#OPOVO_015_z024" break="no"/><pc type="quote" subtype="running">"</pc>verna a <choice><orig>revoluçaó</orig><reg>revolução</reg></choice> tem que ser essencialmente a
+<lb n="20" facs="#OPOVO_015_z025"/><pc type="quote" subtype="running">"</pc>força livre de qualquer vinculo, e superior a todo o
+<lb n="21" facs="#OPOVO_015_z026"/><pc type="quote" subtype="running">"</pc>obstaculo.... Querer governar a epoca tumul<pc force="weak">-</pc><lb n="22" facs="#OPOVO_015_z027" break="no"/><pc type="quote" subtype="running">"</pc>tuosa da <choice><orig>revoluçao</orig><reg>revolução</reg></choice> com as regras conservadoras do
+<lb n="23" facs="#OPOVO_015_z028"/><pc type="quote" subtype="running">"</pc>regimen definitivo, seria o mesmo que avaliar a
+<lb n="24" facs="#OPOVO_015_z029"/><pc type="quote" subtype="running">"</pc>paz como a guerra.... O Poder que dirige a revo<pc force="weak">-</pc><lb n="25" facs="#OPOVO_015_z030" break="no"/><pc type="quote" subtype="running">"</pc><choice><orig>luçaó</orig><reg>lução</reg></choice> tem que preparar os ánimos dos Cidadóes aos
+<lb n="26" facs="#OPOVO_015_z031"/><pc type="quote" subtype="running">"</pc>sentimentos de fraternidade, de modestia, de igual<pc force="weak">-</pc><lb n="27" facs="#OPOVO_015_z032" break="no"/>dade, e desinteressado e ardente amor da Patria,"
+</quote></p>
+<p><lb n="28" facs="#OPOVO_015_z033"/>As palavras, que traduzimos da <hi rendition="#it"><title ref="org:giovine_italia">Joven Italia</title></hi>, fo<pc force="weak">-</pc><lb n="29" facs="#OPOVO_015_z034" break="no"/>lheto que se imprime na <placeName ref="lug:europa">Europa</placeName>, rezumem inteira<pc force="weak">-</pc><lb n="30" facs="#OPOVO_015_z035" break="no"/>mente os princípios, que nos háo de guiar na redac<pc force="weak">-</pc><lb n="31" facs="#OPOVO_015_z036" break="no"/>çaò deste Jornal.
+</p>
+<p><lb n="32" facs="#OPOVO_015_z037"/>Ou em outros termos:
+</p>
+<p><lb n="33" facs="#OPOVO_015_z038"/>Devemos nos identificar com o poder que rege a
+<lb n="34" facs="#OPOVO_015_z039"/>guerra, e tentar todos os meios licitos, para lhe
+<lb n="35" facs="#OPOVO_015_z040"/>adquirir maior probabilidade de <choice><orig>huma</orig><reg>uma</reg></choice> decisiva vic<pc force="weak">-</pc><lb n="36" facs="#OPOVO_015_z041" break="no"/>toria.
+</p>
+<p><lb n="37" facs="#OPOVO_015_z042"/>Procurar com todas as nossas forças propagar
+<lb n="38" facs="#OPOVO_015_z043"/>entre o Povo doutrinas essencialmente democraticas,
+<lb n="39" facs="#OPOVO_015_z044"/>sendo aquellas das quaes depende a <choice><sic>salvacáo</sic><corr resp="#claude" cert="high">salvaçáo</corr></choice>, e a fe<pc force="weak">-</pc><lb n="40" facs="#OPOVO_015_z045" break="no"/>licidade da Republica. Tal <choice><orig>he</orig><reg>é</reg></choice> a missáo que a nossa
+<lb n="41" facs="#OPOVO_015_z046"/>consciencia imperiosamente nos ordena nas circuns<pc force="weak">-</pc><lb n="42" facs="#OPOVO_015_z047" break="no"/>tancias.
+</p>
+<p><lb n="43" facs="#OPOVO_015_z048"/>Quem se propôr á outro fito além deste, teria a
+<lb n="44" facs="#OPOVO_015_z049"/>nosso ver, mal concebido o espirito de <choice><orig>huma</orig><reg>uma</reg></choice> guerra
+<lb n="45" facs="#OPOVO_015_z050"/>de <choice><orig>insurreiçáo</orig><reg>insurreição</reg></choice>.
+</p>
+<p><lb n="46" facs="#OPOVO_015_z051"/>A <choice><orig>opposiçao</orig><reg>opposição</reg></choice> aos actos do Governo, quando o Go<pc force="weak">-</pc><lb n="47" facs="#OPOVO_015_z052" break="no"/>verno <choice><orig>he</orig><reg>é</reg></choice> consolidado, e os regulamentos da paz subs<pc force="weak">-</pc><lb n="48" facs="#OPOVO_015_z053" break="no"/>tituidos nos Decretos da guerra; quando cada cousa
+<lb n="49" facs="#OPOVO_015_z054"/>tem que reger-se péla soberana vontade do Povo,
+<lb n="50" facs="#OPOVO_015_z055"/><choice><orig>entáo</orig><reg>então</reg></choice> <choice><orig>naó</orig><reg>não</reg></choice> sómente <choice><orig>he</orig><reg>é</reg></choice> util, mas torna-se necessaria
+<lb n="51" facs="#OPOVO_015_z056"/>para advertir a <choice><orig>Naçáo</orig><reg>Nação</reg></choice>, ou das <choice><orig>usurpaçóes</orig><reg>usurpações</reg></choice> do poder,
+<lb n="52" facs="#OPOVO_015_z057"/>ou da incapacidade dos governantes, afim de que ella
+<cb n="2"/><lb n="53" facs="#OPOVO_015_z058"/>possa prover, e obstar os males, de que está ameaça<pc force="weak">-</pc><lb n="54" facs="#OPOVO_015_z059" break="no"/>da; mas quando se trata de destruir os obstaculos
+<lb n="55" facs="#OPOVO_015_z060"/>que <choice><orig>embaraçáo</orig><reg>embaração</reg></choice> o fim da revoluçào, e se considera
+<lb n="56" facs="#OPOVO_015_z061"/>que para vencer o inimigo <choice><orig>he</orig><reg>é</reg></choice> necessaria <choice><orig>huma</orig><reg>uma</reg></choice> extre<pc force="weak">-</pc><lb n="57" facs="#OPOVO_015_z062" break="no"/>ma vigilancia, <choice><orig>huma</orig><reg>uma</reg></choice> actividade incansavel, e <choice><orig>huma</orig><reg>uma</reg></choice>
+<lb n="58" facs="#OPOVO_015_z063"/>celeridade extraordinaria áfim de conhecer-se seus mo<pc force="weak">-</pc><lb n="59" facs="#OPOVO_015_z064" break="no"/>vimentos; dar providencias as necessidades que dis<pc force="weak">-</pc><lb n="60" facs="#OPOVO_015_z065" break="no"/>to se seguem, e vigiar promptamente, e em tempo
+<lb n="61" facs="#OPOVO_015_z066"/>sua execuçào; <choice><sic>todes</sic><corr resp="#claude" cert="high">todas</corr></choice> estas exigencias <choice><orig>naó</orig><reg>não</reg></choice> <choice><sic>so</sic><corr resp="#claude" cert="high">se</corr></choice>
+<lb n="62" facs="#OPOVO_015_z067"/>pode de outro modo satisfazer senáo concentrando
+<lb n="63" facs="#OPOVO_015_z068"/>a vontade de todos em mui poucas, ou em <choice><orig>huma</orig><reg>uma</reg></choice> só,
+<lb n="64" facs="#OPOVO_015_z069"/>e esta tanto mais poderosa, quanto mais livre na es<pc force="weak">-</pc><lb n="65" facs="#OPOVO_015_z070" break="no"/>colha dos meios, senhora de si, despida, e desemba<pc force="weak">-</pc><lb n="66" facs="#OPOVO_015_z071" break="no"/>raçada de obstaculos nos seus procedimentos; quan<pc force="weak">-</pc><lb n="67" facs="#OPOVO_015_z072" break="no"/>do os Decretos tem de succeder-se com a rapidez dos
+<lb n="68" facs="#OPOVO_015_z073"/>golpes no combate, e a mais pequena <choice><orig>dilaçáo</orig><reg>dilação</reg></choice> poderia
+<lb n="69" facs="#OPOVO_015_z074"/>ser fatal ao exito da guerra, quem de boa fé poderia
+<lb n="70" facs="#OPOVO_015_z075"/>propór outro fim, a <choice><orig>náo</orig><reg>não</reg></choice> ser aquelle enunciado por
+<lb n="71" facs="#OPOVO_015_z076"/>nós?
+</p>
+<p><lb n="72" facs="#OPOVO_015_z077"/>Sería importuno, e perigoso instituir <choice><orig>huma</orig><reg>uma</reg></choice> cen<pc force="weak">-</pc><lb n="73" facs="#OPOVO_015_z078" break="no"/>sura contra <choice><orig>hum</orig><reg>um</reg></choice> Governo, que está lutando para
+<lb n="74" facs="#OPOVO_015_z079"/>conquistar a independencia da Naçào, e que para
+<lb n="75" facs="#OPOVO_015_z080"/><choice><sic>couseguil-a</sic><corr resp="#claude" cert="high">conseguil-a</corr></choice>, <choice><orig>náo</orig><reg>não</reg></choice> pode, nem deve, sem faltar ao mi<pc force="weak">-</pc><lb n="76" facs="#OPOVO_015_z081" break="no"/>nisterio para o qual foi estabelecido deixar de valer-<lb n="77" facs="#OPOVO_015_z082" break="no"/>se de tudo o que está no seu alcançe; pois quando se
+<lb n="78" facs="#OPOVO_015_z083"/>trata dos destinos da Patria, qualquer meio licito é
+<lb n="79" facs="#OPOVO_015_z084"/>santo, qualquer arma impunhada pelo valeroso que se
+<lb n="80" facs="#OPOVO_015_z085"/>offerece victima consagrada, <choice><orig>he</orig><reg>é</reg></choice> abençoada de Deos,
+<lb n="81" facs="#OPOVO_015_z086"/>que sòmente concede a palma da victoria aos que
+<lb n="82" facs="#OPOVO_015_z087"/>insurgem firmemente resolvidos a obtel-a.
+</p>
+<p><lb n="83" facs="#OPOVO_015_z088"/>Do q' temos até aqui expendido apparece rigorosa
+<lb n="84" facs="#OPOVO_015_z089"/><choice><orig>huma</orig><reg>uma</reg></choice> consequencia da qual nos <choice><orig>náo</orig><reg>não</reg></choice> podemos de nem
+<lb n="85" facs="#OPOVO_015_z090"/>uma maneira; subtrahir-nos; esta <choice><orig>he</orig><reg>é</reg></choice>, a de excluir
+<lb n="86" facs="#OPOVO_015_z091"/>de nossas columnas qualquer correspondencia, ou
+<lb n="87" facs="#OPOVO_015_z092"/>communicado que <choice><orig>náo</orig><reg>não</reg></choice> esteja em perfeita harmonia
+<lb n="88" facs="#OPOVO_015_z093"/>com nossas doutrinas.
+</p>
+<p><lb n="89" facs="#OPOVO_015_z094"/>O officio do jornalista hoje em dia, por culpa de
+<lb n="90" facs="#OPOVO_015_z095"/>muitos, suspeito e merecidamente em parte infama<pc force="weak">-</pc><lb n="91" facs="#OPOVO_015_z096" break="no"/>do, <choice><orig>he</orig><reg>é</reg></choice> officio santissimo quando exercido rectamen<pc force="weak">-</pc><lb n="92" facs="#OPOVO_015_z097" break="no"/>te, e se <choice><orig>náo</orig><reg>não</reg></choice> desvia da sublime e luminosa carreira
+<lb n="93" facs="#OPOVO_015_z098"/>que os novos destinos da humanidade lhes <choice><sic>confiá</sic><corr resp="#claude" cert="high">confia</corr></choice>.
+</p>
+<fw type="pageNum" place="bottom" facs="#OPOVO_015_z099" rendition="#c">—1 —</fw>
+<pb n="2" facs="#OPOVO_016"/>
+<fw type="pageNum" place="top-left" facs="#OPOVO_016_z002">2</fw>
+<fw type="header" place="top" rendition="#c #spaced">O POVO.</fw>
+<p><cb n="1"/><lb n="1" facs="#OPOVO_016_z003"/>Aquelle que se propoem a escrever para <choice><orig>hum</orig><reg>um</reg></choice> Povo,
+<lb n="2" facs="#OPOVO_016_z004"/>e mais particularmente para um Povo que está pa<pc force="weak">-</pc><lb n="3" facs="#OPOVO_016_z005" break="no"/>ra surgir á nova vida, tem que assumir o caracter do
+<lb n="4" facs="#OPOVO_016_z006"/>sacerdocio; e para que a vóz delle sóe <choice><sic>venarada</sic><corr resp="#claude" cert="high">venerada</corr></choice>, e
+<lb n="5" facs="#OPOVO_016_z007"/>chara entre as multidóes, deve, como a do interpre<pc force="weak">-</pc><lb n="6" facs="#OPOVO_016_z008" break="no"/>te de Deos ser forte, pura, e solemne. O jornalista
+<lb n="7" facs="#OPOVO_016_z009"/>emfim para <choice><orig>naó</orig><reg>não</reg></choice> ser inferior, nem á sua missaó,
+<lb n="8" facs="#OPOVO_016_z010"/>nem a nossa epocha, deve ser essencialmente — <hi rendition="#it">Edu<pc force="weak">-</pc><lb n="9" facs="#OPOVO_016_z011" break="no"/>cador</hi>.
+</p>
+<p><lb n="10" facs="#OPOVO_016_z012"/>Nós, sem nos presumirmos capazes de conduzir
+<lb n="11" facs="#OPOVO_016_z013"/>dignamente <choice><orig>huma</orig><reg>uma</reg></choice> <choice><orig>taó</orig><reg>tão</reg></choice> ardua tarefa, queremos ao me<pc force="weak">-</pc><lb n="12" facs="#OPOVO_016_z014" break="no"/>nos apontar o nobre fim, ao qual tem que se dirigir
+<lb n="13" facs="#OPOVO_016_z015"/>os esforços, e as miras daquelles que amaó sincera<pc force="weak">-</pc><lb n="14" facs="#OPOVO_016_z016" break="no"/>mente a Patria e aos homens; e a cujo alvo dirigimos
+<lb n="15" facs="#OPOVO_016_z017"/>nós tambem nossas tenues fadigas.
+</p>
+<p><lb n="16" facs="#OPOVO_016_z018"/>E agora perguntamos-nós : todos esses jornaes sem
+<lb n="17" facs="#OPOVO_016_z019"/>vida, e sem alvo, á <choice><orig>naó</orig><reg>não</reg></choice> ser aquelle vergonhoso
+<lb n="18" facs="#OPOVO_016_z020"/>do lucro, verdadeiras torres de Babel, onde se vê a so<pc force="weak">-</pc><lb n="19" facs="#OPOVO_016_z021" break="no"/>berba, e a confuzaó; e que saem corajozamente
+<lb n="20" facs="#OPOVO_016_z022"/>para todo o Imperio a cada dia, <choice><orig>naó</orig><reg>não</reg></choice> sei se,
+<lb n="21" facs="#OPOVO_016_z023"/>mais para experimentar a constancia, do que para
+<lb n="22" facs="#OPOVO_016_z024"/>cançar a excessiva bondade dos assignantes, cum<pc force="weak">-</pc><lb n="23" facs="#OPOVO_016_z025" break="no"/>priraó elles á santidade de seus deveres?
+</p>
+<p><lb n="24" facs="#OPOVO_016_z026"/>Invejas pueris, pessoaes <choice><sic>letigios</sic><corr resp="#claude" cert="high">litigios</corr></choice>, disputas insolen<pc force="weak">-</pc><lb n="25" facs="#OPOVO_016_z027" break="no"/>tes de locaes e materiaes interesses, <choice><orig>naó</orig><reg>não</reg></choice> desagravaó
+<lb n="26" facs="#OPOVO_016_z028"/><choice><orig>naó</orig><reg>não</reg></choice>, o escriptor publico de sua <choice><orig>obrigaçaó</orig><reg>obrigação</reg></choice>! mas a
+<lb n="27" facs="#OPOVO_016_z029"/><choice><orig>pregaçaó</orig><reg>pregação</reg></choice> de principios fecundos de verdades lumi<pc force="weak">-</pc><lb n="28" facs="#OPOVO_016_z030" break="no"/>nosas, e de profundas virtudes pode só fazer certo o
+<lb n="29" facs="#OPOVO_016_z031"/>consciencioso escriptor de ter cumprido com a santi<pc force="weak">-</pc><lb n="30" facs="#OPOVO_016_z032" break="no"/>dade de seus deveres.
+</p>
+<p><lb n="31" facs="#OPOVO_016_z033"/>Nós isto tentaremos fazer; mas livres e indepen<pc force="weak">.</pc><lb n="32" facs="#OPOVO_016_z034" break="no"/>dentes como o <choice><orig>Cidadaó</orig><reg>Cidadão</reg></choice> da <choice><sic>verdadadeira</sic><corr resp="#claude" cert="high">verdadeira</corr></choice> Republica.
+<lb n="33" facs="#OPOVO_016_z035"/>queremos concorrer ao edificio Nacional com o nosso
+<lb n="34" facs="#OPOVO_016_z036"/>mui diminuto prestimo: porem sempre com aquelle
+<lb n="35" facs="#OPOVO_016_z037"/>desenvolvimento de <choice><orig>acçáo</orig><reg>acção</reg></choice> peculiar e proprio de cada
+<lb n="36" facs="#OPOVO_016_z038"/>individuo.
+</p>
+<p><lb n="37" facs="#OPOVO_016_z039"/>Os nossos principios nós o temos dado a conhecer,
+<lb n="38" facs="#OPOVO_016_z040"/>e temos manifestado aquellas razóes, que nos pare<pc force="weak">-</pc><lb n="39" facs="#OPOVO_016_z041" break="no"/>ciaó indispensaveis para os justificar; agora qual<pc force="weak">-</pc><lb n="40" facs="#OPOVO_016_z042" break="no"/>quer que <choice><orig>naó</orig><reg>não</reg></choice> se desconforme com nosco, promova a
+<lb n="41" facs="#OPOVO_016_z043"/>obra que sendo dignamente sustentada, grangeará
+<lb n="42" facs="#OPOVO_016_z044"/>aos Rio-Grandenses o aplauzo dos homens livres da
+<lb n="43" facs="#OPOVO_016_z045"/>terra, e poderá valer á testemunhar nos tempos vin<pc force="weak">-</pc><lb n="44" facs="#OPOVO_016_z046" break="no"/>douros, que assim como nós fomos os primeiros a in<pc force="weak">-</pc><lb n="45" facs="#OPOVO_016_z047" break="no"/>surgir para ferir no <choice><orig>coraçaó</orig><reg>coração</reg></choice> o abominavel monstro
+<lb n="46" facs="#OPOVO_016_z048"/>que engolle as vidas, e accomette os destinos de pro<pc force="weak">-</pc><lb n="47" facs="#OPOVO_016_z049" break="no"/>vincias inteiras, primeiro tambem nós fomos a dar
+<lb n="48" facs="#OPOVO_016_z050"/>o exemplo as futuras irmáas que repentinamente haó
+<lb n="49" facs="#OPOVO_016_z051"/>de surgir das ruínas do descripto Imperio, e etaó
+<lb n="50" facs="#OPOVO_016_z052"/>mereceremos da posteridade imparcial, o merecido
+<lb n="51" facs="#OPOVO_016_z053"/>premio de nossos esforços, por termos corajosamen<pc force="weak">-</pc><lb n="52" facs="#OPOVO_016_z054" break="no"/>te defendido a causa legitima do progresso e da hu<pc force="weak">-</pc><lb n="53" facs="#OPOVO_016_z055" break="no"/>manidade.
+</p>
+</div>
+<milestone unit="rule" rendition="#rule"/>
+<div type="section" subtype="necrology">
+<head rendition="#c #spaced"><lb n="54" facs="#OPOVO_016_z056"/>NECROLOGIA.
+</head>
+<p><lb n="55" facs="#OPOVO_016_z057"/><choice><orig>Hum</orig><reg>Um</reg></choice> outro nós foi arrebatado!—
+</p>
+<p><lb n="56" facs="#OPOVO_016_z058"/>O riso maligno do tyrano, sua perfida alegria nos
+<lb n="57" facs="#OPOVO_016_z059"/>diz assaz qual <choice><orig>he</orig><reg>é</reg></choice> a perda que temos tido — qual
+<lb n="58" facs="#OPOVO_016_z060"/>era o temor que a illustre victima, se bem que se<pc force="weak">-</pc><lb n="59" facs="#OPOVO_016_z061" break="no"/>pultada em horrido carcere ainda lhe inspirava.
+</p>
+<p><cb n="2"/><lb n="60" facs="#OPOVO_016_z062"/>As palavras consoladoras da religiaó <choice><orig>naó</orig><reg>não</reg></choice> suavisa<pc force="weak">-</pc><lb n="61" facs="#OPOVO_016_z063" break="no"/>raó os seus ultimos soffrimentos! <choice><orig>Huma</orig><reg>Uma</reg></choice> só lagrima
+<lb n="62" facs="#OPOVO_016_z064"/>dos numerosos amigos que elle tinha <choice><orig>naò</orig><reg>não</reg></choice> cahio sobre
+<lb n="63" facs="#OPOVO_016_z065"/>o seu leito de morte! —
+</p>
+<p><lb n="64" facs="#OPOVO_016_z066"/>Nenhum houve que lhe ministrasse os extremos
+<lb n="65" facs="#OPOVO_016_z067"/>officios da piedade! —
+</p>
+<p><lb n="66" facs="#OPOVO_016_z068"/>Longe de nos e de seus mais charos exalou o de<pc force="weak">-</pc><lb n="67" facs="#OPOVO_016_z069" break="no"/>radeiro suspiro! é <persName ref="pes:francisco_xavier_ferreira">Francisco Xavier Ferreira</persName>, que
+<lb n="68" facs="#OPOVO_016_z070"/>havia vivido quazi setenta annos de <choice><orig>huma</orig><reg>uma</reg></choice> vida de
+<lb n="69" facs="#OPOVO_016_z071"/>virtudes e de patriotico zelo, e das masmorras de <placeName ref="lug:fortaleza_villegaignon"><choice><sic>Vil<pc force="weak">-</pc><lb n="70" facs="#OPOVO_016_z072" break="no"/>leganignon</sic><corr resp="#claude" cert="high">Villegaignon</corr></choice></placeName> onde, ápesar de suas molestias, foi
+<lb n="71" facs="#OPOVO_016_z073"/>desapiedadamente encerrado; no dia 27 do corrente
+<lb n="72" facs="#OPOVO_016_z074"/>anno, passou ao jazigo dos mortos sem que a Na<pc force="weak">-</pc><lb n="73" facs="#OPOVO_016_z075" break="no"/>caò á qual era <choice><orig>taó</orig><reg>tão</reg></choice> charo podesse dar o publico tes<pc force="weak">-</pc><lb n="74" facs="#OPOVO_016_z076" break="no"/>temunho de sua dôr! — Sem que houvesse quem
+<lb n="75" facs="#OPOVO_016_z077"/>se atrevesse a narrar <choice><sic>áo</sic><corr resp="#claude" cert="high">ao</corr></choice> <placeName ref="lug:brasil">Brasil</placeName>, quaes eraó os dotes
+<lb n="76" facs="#OPOVO_016_z078"/>que embelleciaó a alma do eximio Defunto!— Em
+<lb n="77" facs="#OPOVO_016_z079"/>fim, sem que a Patria reconhecedora dos innume<pc force="weak">-</pc><lb n="78" facs="#OPOVO_016_z080" break="no"/>raveis serviços que elle lhe prestara, podesse ornar
+<lb n="79" facs="#OPOVO_016_z081"/>com <choice><orig>huma</orig><reg>uma</reg></choice> só grinalda seu feretro!—
+</p>
+<p><lb n="80" facs="#OPOVO_016_z082"/>Porem o prazer das feras indomitas ás cujas gar<pc force="weak">-</pc><lb n="81" facs="#OPOVO_016_z083" break="no"/>ras a vileza nacional parece ter hoje abandonado os
+<lb n="82" facs="#OPOVO_016_z084"/>destinos do <placeName ref="lug:brasil">Brazil</placeName>, <choice><orig>naó</orig><reg>não</reg></choice> será <choice><orig>taó</orig><reg>tão</reg></choice> perfeito como podiaó
+<lb n="83" facs="#OPOVO_016_z085"/>pensar.
+</p>
+<p><lb n="84" facs="#OPOVO_016_z086"/>Nós collocados em lugar onde <choice><orig>naó</orig><reg>não</reg></choice> receamos sua
+<lb n="85" facs="#OPOVO_016_z087"/>íra, denunciamos ao mundo sua barbaridade; De<pc force="weak">-</pc><lb n="86" facs="#OPOVO_016_z088" break="no"/>clararemos ás <choice><orig>Naçóes</orig><reg>Nações</reg></choice> civilisadas que os observáó,
+<lb n="87" facs="#OPOVO_016_z089"/>quaes <choice><orig>saó</orig><reg>são</reg></choice> os crimes que <choice><orig>despedaçaó</orig><reg>despedação</reg></choice> a Corôa do 2.º
+<lb n="88" facs="#OPOVO_016_z090"/>Pedro; Transmettiremos á mais remota posteridade
+<lb n="89" facs="#OPOVO_016_z091"/>coberto d’ignominia e de opprobrio os nomes dos
+<lb n="90" facs="#OPOVO_016_z092"/>assassinos do homem honrado.
+</p>
+<p><lb n="91" facs="#OPOVO_016_z093"/><persName ref="pes:francisco_xavier_ferreira">Francisco Xavier Ferreira</persName> servio ao <placeName ref="lug:brasil">Brasil</placeName> como
+<lb n="92" facs="#OPOVO_016_z094"/>simples <choice><orig>Cidadaó</orig><reg>Cidadão</reg></choice>, com seus conhecimentos chimicos
+<lb n="93" facs="#OPOVO_016_z095"/>— como escolhido do Povo, com seus talentos po<pc force="weak">-</pc><lb n="94" facs="#OPOVO_016_z096" break="no"/>liticos e economicos — e como escriptor publico, com
+<lb n="95" facs="#OPOVO_016_z097"/>sua profunda <choice><orig>erudiçaó</orig><reg>erudição</reg></choice>.
+</p>
+<p><lb n="96" facs="#OPOVO_016_z098"/>Sensivel, como nos, aos males que já pezavaó de
+<lb n="97" facs="#OPOVO_016_z099"/><choice><orig>hum</orig><reg>um</reg></choice> pezo enorme, sobre a nossa Provincia sua pre<pc force="weak">-</pc><lb n="98" facs="#OPOVO_016_z100" break="no"/>dilecta, adherio, como era d'esperar de seu patrio<pc force="weak">-</pc><lb n="99" facs="#OPOVO_016_z101" break="no"/>tismo, <choice><sic>é</sic><corr resp="#claude" cert="high">á</corr></choice> <choice><orig>revoluçaó</orig><reg>revolução</reg></choice> de <date when="1835-09-20">20 de Setembro</date>. — Mas este
+<lb n="100" facs="#OPOVO_016_z102"/>acto bastou para merecer ao q' tantos serviços havia
+<lb n="101" facs="#OPOVO_016_z103"/>prestado á <hi rendition="#it">Santa Causa da Independencia e Liber<pc force="weak">-</pc><lb n="102" facs="#OPOVO_016_z104" break="no"/>dade Nacional</hi>, o odio implacavel do tiranico Poder
+<lb n="103" facs="#OPOVO_016_z105"/>que naquelle dia deixava de nos governar.
+</p>
+<p><lb n="104" facs="#OPOVO_016_z106"/>Surprehendido depois em <placeName ref="lug:porto_alegre">Porto Alegre</placeName> pela Reac<pc force="weak">-</pc><lb n="105" facs="#OPOVO_016_z107" break="no"/>caó de <date when="1836-06-15">15 de Junho de 1836</date> com a qual a perfidia
+<lb n="106" facs="#OPOVO_016_z108"/>desafiou-nos, <persName ref="pes:francisco_xavier_ferreira">Francisco Xavier Ferreira</persName> nos foi vio<pc force="weak">-</pc><lb n="107" facs="#OPOVO_016_z109" break="no"/>lentemente arrancado.
+</p>
+<p><lb n="108" facs="#OPOVO_016_z110"/>Subito condusido para a Capital do Imperio, on<pc force="weak">-</pc><lb n="109" facs="#OPOVO_016_z111" break="no"/>de, contra o disposto das Leis patrias, que mandaó
+<lb n="110" facs="#OPOVO_016_z112"/>instruir processo no lugar aonde foi commettido o
+<lb n="111" facs="#OPOVO_016_z113"/>crime, e ahi julgado.
+</p>
+<p><lb n="112" facs="#OPOVO_016_z114"/>Mais si se lhe formasse este processo, e fosse con<pc force="weak">-</pc><lb n="113" facs="#OPOVO_016_z115" break="no"/>demnado, nos poderiamos ter lastimado sua sorte, por<pc force="weak">-</pc><lb n="114" facs="#OPOVO_016_z116" break="no"/>em tinhamos tido que submetter-nos ao rigor das Leis,
+<lb n="115" facs="#OPOVO_016_z117"/>— ao contrario, como <choice><orig>naó</orig><reg>não</reg></choice> era nem processavel,
+<lb n="116" facs="#OPOVO_016_z118"/>nem condemnavel. foi, como outros seus companhei<pc force="weak">-</pc><lb n="117" facs="#OPOVO_016_z119" break="no"/>ros d’infortunio daquella época infausta, esquecido
+<lb n="118" facs="#OPOVO_016_z120"/>n’<choice><orig>huma</orig><reg>uma</reg></choice> fetida cadéa, onde gemeo longamente até
+<lb n="119" facs="#OPOVO_016_z121"/>que, <choice><orig>naó</orig><reg>não</reg></choice> podendo nossos inimigos violar mais aber<pc force="weak">-</pc><lb n="120" facs="#OPOVO_016_z122" break="no"/>tamente, os mais inviolaveis predicados da justiça,
+<lb n="121" facs="#OPOVO_016_z123"/>obteve ordem de — <foreign xml:lang="la">Habeas Corpus</foreign>.
+</p>
+<p><lb n="122" facs="#OPOVO_016_z124"/>Veio <choice><orig>entaó</orig><reg>então</reg></choice> restituido á Liberdade — mas porque
+<fw type="pageNum" place="bottom" facs="#OPOVO_016_z125" rendition="#c">— 2 —</fw><pb n="3" facs="#OPOVO_017"/><fw type="header" place="top" rendition="#c #spaced" facs="#OPOVO_017_z001">O POVO.</fw><fw type="pageNum" place="top-right" facs="#OPOVO_017_z002">3</fw><cb n="1"/><lb n="1" facs="#OPOVO_017_z003"/>se <choice><orig>naó</orig><reg>não</reg></choice> devia gozar longamente de seu beneficio? —
+<lb n="2" facs="#OPOVO_017_z004"/>O negro Governo acostumado a calcar as mais sa<pc force="weak">-</pc><lb n="3" facs="#OPOVO_017_z005" break="no"/>gradas garantias constituçionaes, rasga aquella or<pc force="weak">-</pc><lb n="4" facs="#OPOVO_017_z006" break="no"/>dem, pisa aos pés o Codigo Nacional, poêm-se em
+<lb n="5" facs="#OPOVO_017_z007"/>contra <choice><orig>licçaó</orig><reg>licção</reg></choice> com sigo mesmo, lança contra a sua vic<pc force="weak">-</pc><lb n="6" facs="#OPOVO_017_z008" break="no"/>tima novo mandado de prisaó, e o encerra outra vez
+<lb n="7" facs="#OPOVO_017_z009"/>no carcer mais immundo do <placeName ref="lug:rio_de_janeiro">Rio de Janeiro</placeName>! —
+</p>
+<p><lb n="8" facs="#OPOVO_017_z010"/>Sua saude ja fragil de mais, com este golpe por
+<lb n="9" facs="#OPOVO_017_z011"/>elle nem temido nem previsto recebe <choice><orig>hum</orig><reg>um</reg></choice> novo e
+<lb n="10" facs="#OPOVO_017_z012"/>mais forte abalo.
+</p>
+<p><lb n="11" facs="#OPOVO_017_z013"/>Da Cadêa, rasgo extraordinario de tyranica phi<pc force="weak">-</pc><lb n="12" facs="#OPOVO_017_z014" break="no"/>lantropia! <choice><orig>he</orig><reg>é</reg></choice> <choice><orig>entaó</orig><reg>então</reg></choice> levado ao <placeName ref="lug:hospital_campo_honra">Hospital do Campo
+<lb n="13" facs="#OPOVO_017_z015"/>da Honra</placeName>. —
+</p>
+<p><lb n="14" facs="#OPOVO_017_z016"/>Agrava-se; os Medicos declaraó que removel-o <choice><orig>naó</orig><reg>não</reg></choice>
+<lb n="15" facs="#OPOVO_017_z017"/>se podia sem grande risco de sua existencia — mas
+<lb n="16" facs="#OPOVO_017_z018"/>envaó — porque a pesar de suas <choice><orig>demonstraçoés</orig><reg>demonstrações</reg></choice>
+<lb n="17" facs="#OPOVO_017_z019"/>no mez de Dezembro <choice><orig>he</orig><reg>é</reg></choice> transportado n' <choice><orig>huma</orig><reg>uma</reg></choice>
+<lb n="18" facs="#OPOVO_017_z020"/>Cadeirinha alugada pela fazenda publica, até
+<lb n="19" facs="#OPOVO_017_z021"/>a <placeName ref="lug:praia_d_manoel">praia de D. Manoel</placeName>, d’onde, no escaler da
+<lb n="20" facs="#OPOVO_017_z022"/>mesma <placeName ref="lug:fortaleza_santa_cruz">fortaleza de Santa Cruz</placeName> foi para ahi condu<pc force="weak">-</pc><lb n="21" facs="#OPOVO_017_z023" break="no"/>zido! —
+</p>
+<p><lb n="22" facs="#OPOVO_017_z024"/>O Septuagenario metido n'<choice><orig>hum</orig><reg>um</reg></choice> Leito, sofrendo a
+<lb n="23" facs="#OPOVO_017_z025"/>dór de sua enfermidade mortal, ameaçaria o Gover<pc force="weak">-</pc><lb n="24" facs="#OPOVO_017_z026" break="no"/>no? —
+</p>
+<p><lb n="25" facs="#OPOVO_017_z027"/>Ou seria que este Governo quizesse com isto
+<lb n="26" facs="#OPOVO_017_z028"/>apartar de si a <choice><orig>exprobaçaó</orig><reg>exprobação</reg></choice> do homem justo, que
+<lb n="27" facs="#OPOVO_017_z029"/>tànto peza ao malvado? —
+</p>
+<p><lb n="28" facs="#OPOVO_017_z030"/>Sò estas podiaó ver as razóes que acconselhassem
+<lb n="29" facs="#OPOVO_017_z031"/>semelhante crueldade; e estas <choice><orig>saò</orig><reg>são</reg></choice> as unicas razoés
+<lb n="30" facs="#OPOVO_017_z032"/>com as quaes o historiador poderá justificar <choice><orig>acçaó</orig><reg>acção</reg></choice> <choice><orig>taó</orig><reg>tão</reg></choice>
+<lb n="31" facs="#OPOVO_017_z033"/>pouco digna do Governo de <choice><orig>huma</orig><reg>uma</reg></choice> <choice><orig>Naçaó</orig><reg>Nação</reg></choice> illustrada
+<lb n="32" facs="#OPOVO_017_z034"/>e bemfazeja.
+</p>
+<p><lb n="33" facs="#OPOVO_017_z035"/>Da <placeName ref="lug:fortaleza_santa_cruz">Fortaleza da Santa Cruz</placeName>, ou <choice><orig>naó</orig><reg>não</reg></choice> se tivesse
+<lb n="34" facs="#OPOVO_017_z036"/>por muito seguro, ou se quisesse inteiramente
+<lb n="35" facs="#OPOVO_017_z037"/>arruinar a saúde sempre deteriorante do infeliz, foi
+<lb n="36" facs="#OPOVO_017_z038"/>removido para a de <placeName ref="lug:fortaleza_villegaignon">Villegaignon</placeName>; e deste para aquel<pc force="weak">-</pc><lb n="37" facs="#OPOVO_017_z039" break="no"/>la outra vez no dia 19 successivo.
+</p>
+<p><lb n="38" facs="#OPOVO_017_z040"/>Amaldiçoado quem insulta <choice><orig>taó</orig><reg>tão</reg></choice> <choice><sic>baixamento</sic><corr resp="#claude" cert="high">baixamente</corr></choice> á vel<pc force="weak">-</pc><lb n="39" facs="#OPOVO_017_z041" break="no"/>hice moribunda! o despreso que se fasia do angustia<pc force="weak">-</pc><lb n="40" facs="#OPOVO_017_z042" break="no"/>do, deviaó augmentar as suas molestias; e effecti<pc force="weak">-</pc><lb n="41" facs="#OPOVO_017_z043" break="no"/>vamente isto foi o que <choice><sic>acconteceou</sic><corr resp="#claude" cert="high">acconteceu</corr></choice>.
+</p>
+<p><lb n="42" facs="#OPOVO_017_z044"/>Em pouco tempo seus males creceraó; e tornaraó-<lb n="43" facs="#OPOVO_017_z045" break="no"/>se por isso os <choice><sic>soccoros</sic><corr resp="#claude" cert="high">soccorros</corr></choice> da medicina mais <choice><sic>necesserios</sic><corr resp="#claude" cert="high">necessarios</corr></choice>
+<lb n="44" facs="#OPOVO_017_z046"/>e mais difficeis a <choice><orig>hum</orig><reg>um</reg></choice> tempo — porque naquella dis<pc force="weak">-</pc><lb n="45" facs="#OPOVO_017_z047" break="no"/>tancia, ou <choice><orig>naó</orig><reg>não</reg></choice> chegavaó nunca, ou <choice><sic>chegaveó</sic><corr resp="#claude" cert="high">chegavaó</corr></choice> tarde.
+<lb n="46" facs="#OPOVO_017_z048"/>Precisava <choice><orig>entaó</orig><reg>então</reg></choice> appellar á misericordia do Governo
+<lb n="47" facs="#OPOVO_017_z049"/>— humilhar-se — degradar-se — e pedir de ser ao
+<lb n="48" facs="#OPOVO_017_z050"/>menos mudado para a fortaleza de <placeName ref="lug:fortaleza_villegaignon">Villegaignon</placeName>, vis<pc force="weak">-</pc><lb n="49" facs="#OPOVO_017_z051" break="no"/>to que ali por ser menos longe da Cidade, mais facil<pc force="weak">-</pc><lb n="50" facs="#OPOVO_017_z052" break="no"/>mente poderia ser soccorido. E no dia 27 do mesmo
+<lb n="51" facs="#OPOVO_017_z053"/>mez esta prisaó o accolheo.
+</p>
+<p><lb n="52" facs="#OPOVO_017_z054"/>Sua <choice><orig>declinaçaó</orig><reg>declinação</reg></choice> diurna sua debilidade quasi extre<pc force="weak">-</pc><lb n="53" facs="#OPOVO_017_z055" break="no"/>ma, <choice><orig>naó</orig><reg>não</reg></choice> tardaraó a dar á <choice><sic>cenhecer</sic><corr resp="#claude" cert="high">conhecer</corr></choice> que o momento
+<lb n="54" facs="#OPOVO_017_z056"/>fatal se aprossimava.
+</p>
+<p><lb n="55" facs="#OPOVO_017_z057"/>Os Doutores <persName ref="pes:meirelles_medico">Meirelles</persName> e <persName ref="pes:jacinto_medico">Jacinto</persName>, consultados so<pc force="weak">-</pc><lb n="56" facs="#OPOVO_017_z058" break="no"/>bre o estado do doente, assentaraó que as circums<pc force="weak">-</pc><lb n="57" facs="#OPOVO_017_z059" break="no"/>tancias altamente reclamavaó que elle fosse curar-se
+<lb n="58" facs="#OPOVO_017_z060"/>na Cidade.
+</p>
+<p><lb n="59" facs="#OPOVO_017_z061"/>Apresentando o attestado de <choice><orig>taó</orig><reg>tão</reg></choice> benemeritos pa<pc force="weak">-</pc><lb n="60" facs="#OPOVO_017_z062" break="no"/>triottas <persName ref="pes:francisco_xavier_ferreira">Ferreira</persName> recorreo <choice><orig>entaó</orig><reg>então</reg></choice> á S. M. I. afim <choice><sic>da</sic><corr resp="#claude" cert="high">de</corr></choice>
+<lb n="61" facs="#OPOVO_017_z063"/>obter o que a <hi rendition="#it">Humanidade</hi> parecia prescrever que
+<lb n="62" facs="#OPOVO_017_z064"/><choice><orig>naó</orig><reg>não</reg></choice> se negasse. Porem debalde? Repetio as instan<pc force="weak">-</pc><lb n="63" facs="#OPOVO_017_z065" break="no"/>cias porque <choice><orig>naó</orig><reg>não</reg></choice> podia deixar de cumprir com o pre<pc force="weak">-</pc><cb n="2"/><lb n="64" facs="#OPOVO_017_z066" break="no"/>ceito sagrado da Natureza que tanto brada em nosso
+<lb n="65" facs="#OPOVO_017_z067"/><choice><orig>coraçaó</orig><reg>coração</reg></choice> para a <choice><orig>conservaçaó</orig><reg>conservação</reg></choice> da existencia; mas por
+<lb n="66" facs="#OPOVO_017_z068"/>unico resultado nada mais obteve d'aquellas feras se
+<lb n="67" facs="#OPOVO_017_z069"/><choice><orig>naó</orig><reg>não</reg></choice> que o Chefe de Policia mandasse por dois mei<pc force="weak">-</pc><lb n="68" facs="#OPOVO_017_z070" break="no"/>rinhos e quatro permanentes ás 11 horas da noite do
+<lb n="69" facs="#OPOVO_017_z071"/>dia 20 do passado Abril uma ordem ao Commandante
+<lb n="70" facs="#OPOVO_017_z072"/>de <placeName ref="lug:fortaleza_villegaignon">Villegaignon</placeName> para que lhes entregasse o expirante
+<lb n="71" facs="#OPOVO_017_z073"/><persName ref="pes:francisco_xavier_ferreira">Xavier Ferreira</persName>, a fim de ser pelos mesmos recolhi<pc force="weak">-</pc><lb n="72" facs="#OPOVO_017_z074" break="no"/>do á <placeName ref="lug:cadeia_aljube">Cadéa do Aljube</placeName>!!!
+</p>
+<p><lb n="73" facs="#OPOVO_017_z075"/>Dous Meirinhos e quatro Permanentes para acom<pc force="weak">-</pc><lb n="74" facs="#OPOVO_017_z076" break="no"/>panhar <choice><orig>hum</orig><reg>um</reg></choice> velho de setenta annos em agonia?..
+<lb n="75" facs="#OPOVO_017_z077"/>E Deos <choice><orig>naó</orig><reg>não</reg></choice> vos envolverá na sua colera? E o Povo
+<lb n="76" facs="#OPOVO_017_z078"/>que vossa barbaria deshonra deixará ainda para <choice><orig>hum</orig><reg>um</reg></choice>
+<lb n="77" facs="#OPOVO_017_z079"/>sò momento nas vossas <choice><orig>maós</orig><reg>mãos</reg></choice> seu poder? Ah ! <choice><orig>naó</orig><reg>não</reg></choice>.
+<lb n="78" facs="#OPOVO_017_z080"/>Pode tardar; mas o dia virá em q' elle se desper<pc force="weak">-</pc><lb n="79" facs="#OPOVO_017_z081" break="no"/>te. Conseguistes adormecer esse Povo; com tu<pc force="weak">-</pc><lb n="80" facs="#OPOVO_017_z082" break="no"/>do <choice><orig>naó</orig><reg>não</reg></choice> esperai que vossos crimes fiquem sempre im<pc force="weak">-</pc><lb n="81" facs="#OPOVO_017_z083" break="no"/>punes.
+</p>
+<p><lb n="82" facs="#OPOVO_017_z084"/>O Commandante da <choice><sic>Fotaleza</sic><corr resp="#claude" cert="high">Fortaleza</corr></choice> <choice><orig>naó</orig><reg>não</reg></choice> o podia entre<pc force="weak">-</pc><lb n="83" facs="#OPOVO_017_z085" break="no"/>gar sem a ordem relativa do General; e por esta
+<lb n="84" facs="#OPOVO_017_z086"/>formalidade disciplinar que faltava, elle <choice><orig>naó</orig><reg>não</reg></choice> annuio
+<lb n="85" facs="#OPOVO_017_z087"/>á <choice><orig>requisiçaó</orig><reg>requisição</reg></choice> do Chefe de Policia.
+</p>
+<p><lb n="86" facs="#OPOVO_017_z088"/>No dia 22 tudo era em regra; mas a victima ja
+<lb n="87" facs="#OPOVO_017_z089"/><choice><orig>naò</orig><reg>não</reg></choice> se movia no seu leito?
+</p>
+<p><lb n="88" facs="#OPOVO_017_z090"/>Tinhaó assentado os nossos <choice><sic>tironos</sic><corr resp="#claude" cert="high">tiranos</corr></choice>; os algozes
+<lb n="89" facs="#OPOVO_017_z091"/>dos patriottas <choice><sic>Brosileiros</sic><corr resp="#claude" cert="high">Brasileiros</corr></choice>, que élle morresse nas al<pc force="weak">-</pc><lb n="90" facs="#OPOVO_017_z092" break="no"/>gemas; e... o conseguiraó !
+</p>
+<p><lb n="91" facs="#OPOVO_017_z093"/>No dia seguinte, e ás quatro horas da manhá,
+<lb n="92" facs="#OPOVO_017_z094"/><persName ref="pes:francisco_xavier_ferreira">Francisco Xavier Ferreira</persName> expirou !
+</p>
+<p><lb n="93" facs="#OPOVO_017_z095"/>Cumpre faser notar que o Commandante de <placeName ref="lug:fortaleza_villegaignon">Ville<pc force="weak">-</pc><lb n="94" facs="#OPOVO_017_z096" break="no"/>gaignon</placeName> dirigio ao General Commandante das Ar<pc force="weak">-</pc><lb n="95" facs="#OPOVO_017_z097" break="no"/>mas tres successivas <choice><orig>participaçóes</orig><reg>participações</reg></choice>, informando-o do
+<lb n="96" facs="#OPOVO_017_z098"/>estado perigoso em que se achava o <choice><sic>presioneiro</sic><corr resp="#claude" cert="high">prisioneiro</corr></choice>, ins<pc force="weak">-</pc><lb n="97" facs="#OPOVO_017_z099" break="no"/>tando pelas providencias que a urgencia exigia. Mas
+<lb n="98" facs="#OPOVO_017_z100"/>o General <persName ref="pes:francisco_chagas_santos" cert="low">Chagas</persName> quasi receoso de ser menos cru<pc force="weak">-</pc><lb n="99" facs="#OPOVO_017_z101" break="no"/>el, do q'os <persName ref="pes:calmon" cert="low">Calmóes</persName>, <persName ref="pes:vasconcellos">Vasconcellos</persName> e <persName ref="pes:torres" cert="low">Torres</persName>, dos quaes
+<lb n="100" facs="#OPOVO_017_z102"/>parece ser vendida creatura, desprezou-as, e deo,
+<lb n="101" facs="#OPOVO_017_z103"/>com seu <choice><orig>naó</orig><reg>não</reg></choice> menos infame procedimento, grande
+<lb n="102" facs="#OPOVO_017_z104"/>tempo á molestia de se apossar do padecente, e fazer
+<lb n="103" facs="#OPOVO_017_z105"/>todo o estrago.
+</p>
+<p><lb n="104" facs="#OPOVO_017_z106"/><hi rendition="#it"><persName ref="pes:francisco_xavier_ferreira">Ferreira</persName></hi> ja <choice><orig>naó</orig><reg>não</reg></choice> existe! Sua alma reunio-se no des<pc force="weak">-</pc><lb n="105" facs="#OPOVO_017_z107" break="no"/>canso <choice><sic>enterno</sic><corr resp="#claude" cert="high">eterno</corr></choice> aos Manes de <hi rendition="#it"><persName ref="pes:jeronimo_gomes_jardim">Jeronimo Gomes Jar<pc force="weak">-</pc><lb n="106" facs="#OPOVO_017_z108" break="no"/>dim</persName>, e <persName ref="pes:francisco_antonio_avila">Francisco Antonio d’Avila</persName></hi>. <note place="foot" n="(*)" xml:id="n001_nota1" rendition="#it"><milestone unit="rule" rendition="#rule"/><lb n="107" facs="#OPOVO_017_z114"/><persName ref="pes:francisco_antonio_avila">Francisco Antonio de Avila</persName> foi atraiçoadamente
+<lb n="108" facs="#OPOVO_017_z115"/>preso em <date when="1836-10">Outubro de 1836</date>, barbaramente tractado
+<lb n="109" facs="#OPOVO_017_z116"/>por quasi <choice><orig>hum</orig><reg>um</reg></choice> anno de ferros; morreo a bordo de
+<lb n="110" facs="#OPOVO_017_z117"/><choice><orig>huma</orig><reg>uma</reg></choice> canhoneira no dia <date when="1837-09-20">20 de Setembro de 1837</date> :
+<lb n="111" facs="#OPOVO_017_z118"/>circundado da marugem que insultava á sua dor.
+<lb n="112" facs="#OPOVO_017_z119"/><persName ref="pes:jeronimo_gomes_jardim">Jeronimo Gomes Jardim</persName> foi preso a <date when="1836-09-06">6 de Setem<pc force="weak">-</pc><lb n="113" facs="#OPOVO_017_z120" break="no"/>bro de 1836</date>, depois de ter rendido o ponto da Co<pc force="weak">-</pc><lb n="114" facs="#OPOVO_017_z121" break="no"/>lonia de <placeName ref="lug:sao_leopoldo"><choice><orig>Saó</orig><reg>São</reg></choice> Leopoldo</placeName> por <choice><orig>convençaò</orig><reg>convenção</reg></choice>, que foi
+<lb n="115" facs="#OPOVO_017_z122"/>violada. Este benemerito patriota gemeo nas pri<pc force="weak">-</pc><lb n="116" facs="#OPOVO_017_z123" break="no"/>sóes de <placeName ref="lug:porto_alegre">Porto Alegre</placeName> até Outubro do anno passa<pc force="weak">-</pc><lb n="117" facs="#OPOVO_017_z124" break="no"/>do. Seus algozes recusaraó-lhe os soccorros da me<pc force="weak">-</pc><lb n="118" facs="#OPOVO_017_z125" break="no"/>dicina, debaixo do <choice><sic>especiosa</sic><corr resp="#claude" cert="high">especioso</corr></choice> pretexto que fingia-se
+<lb n="119" facs="#OPOVO_017_z126"/>doente para obter a soltura e fugir.
+</note>:
+</p>
+<p><lb n="120" facs="#OPOVO_017_z109"/>Para acabar com sua existencia calcaraó-se as
+<lb n="121" facs="#OPOVO_017_z110"/>Leis mais sagradas da <hi rendition="#it">Humanidade</hi>.
+</p>
+<p><lb n="122" facs="#OPOVO_017_z111"/>Sem nunca se lhe formar o seu processo, e por
+<lb n="123" facs="#OPOVO_017_z112"/>conseguinte innocente, foi detido vinte dois longissi<pc force="weak">-</pc><lb n="124" facs="#OPOVO_017_z113" break="no"/>mos meses nos mais humidos e ensalubres callabou<pc force="weak">-</pc><fw type="pageNum" place="bottom" facs="#OPOVO_017_z127" rendition="#c">— 3 —</fw><pb n="4" facs="#OPOVO_018"/><fw type="pageNum" place="top-left" facs="#OPOVO_018_z001">4</fw><fw type="header" place="top" rendition="#c #spaced">O POVO.</fw><cb n="1"/><lb n="1" facs="#OPOVO_018_z003" break="no"/>ços; e durante a sua enfermidade lhe foraó negados
+<lb n="2" facs="#OPOVO_018_z004"/>os soccorros da medicina, e na sua agonia os confor<lb n="3" facs="#OPOVO_018_z005" break="no"/>tos da Religiaó!
+</p>
+<p><lb n="4" facs="#OPOVO_018_z006"/>Possaó suas preces apartar de nos a amargura
+<lb n="5" facs="#OPOVO_018_z007"/>deste Caliz, e obter d’aquelle Deos que <choice><orig>naó</orig><reg>não</reg></choice> deixa
+<lb n="6" facs="#OPOVO_018_z008"/>impune o crime, o mais prompto exterminio do
+<lb n="7" facs="#OPOVO_018_z009"/>impio!
+</p>
+<p><lb n="8" facs="#OPOVO_018_z010"/>E vos Rio-Grandenses aproveitai as <choice><sic>licóes</sic><corr resp="#claude" cert="high">liçóes</corr></choice> que
+<lb n="9" facs="#OPOVO_018_z011"/>com estes factos vos daó vossos tiranos! <choice><orig>Naó</orig><reg>Não</reg></choice> des<pc force="weak">-</pc><lb n="10" facs="#OPOVO_018_z012" break="no"/>perdiçai no silencio inuteis gemidos: <choice><orig>naó</orig><reg>não</reg></choice> expargiste<pc force="weak">-</pc><lb n="11" facs="#OPOVO_018_z013" break="no"/>reis lagrimas sobre as pedras que encobrem as cinzas
+<lb n="12" facs="#OPOVO_018_z014"/>de vossos martires! Affiai vossas armas! vingai os
+<lb n="13" facs="#OPOVO_018_z015"/>ultrages; e escutai o grito que do fundo de seu tu<pc force="weak">-</pc><lb n="14" facs="#OPOVO_018_z016" break="no"/>mulo elles vos mandaó.
+</p>
+<p rendition="#c"><lb n="15" facs="#OPOVO_018_z017"/>"Nos principiamos — acabai-vos a obra santa!"
+</p>
+</div>
+<milestone unit="rule" rendition="#rule"/>
+<div type="section" subtype="foreign">
+<head rendition="#c #spaced"><lb n="16" facs="#OPOVO_018_z018"/>EXTERIOR.
+</head>
+<div type="article" subtype="letter">
+<head type="sub" rendition="#c #it"><lb n="17" facs="#OPOVO_018_z019"/>Extracto de <choice><orig>huma</orig><reg>uma</reg></choice> carta do <placeName ref="lug:rio_de_janeiro">Rio de Janeiro</placeName>, escripta
+<lb n="18" facs="#OPOVO_018_z020"/>á <date when="1838-05-29" cert="medium">29 de Maio do corrente anno</date>.
+</head>
+<p><lb n="19" facs="#OPOVO_018_z021"/>...... Eu <choice><orig>naó</orig><reg>não</reg></choice> tenho igualmente escripto pela
+<lb n="20" facs="#OPOVO_018_z022"/>incerteza da entrega, por quanto <choice><orig>naó</orig><reg>não</reg></choice> ha garantia
+<lb n="21" facs="#OPOVO_018_z023"/><choice><sic>uos</sic><corr resp="#claude" cert="high">nos</corr></choice> correios. As cartas <choice><orig>saó</orig><reg>são</reg></choice> abertas, muito principal<pc force="weak">-</pc><lb n="22" facs="#OPOVO_018_z024" break="no"/>mente sendo para pessoas suspeitas. As <choice><orig>perseguiçóes</orig><reg>perseguições</reg></choice>
+<lb n="23" facs="#OPOVO_018_z025"/>estaó em campo. O ser Brasileiro, liberal, honrado
+<lb n="24" facs="#OPOVO_018_z026"/>&amp;c., <choice><orig>he</orig><reg>é</reg></choice> crime imperdoavel; e desgraçados daquelles
+<lb n="25" facs="#OPOVO_018_z027"/>que <choice><orig>saó</orig><reg>são</reg></choice> indigitados de connivencia com os rebeldes
+<lb n="26" facs="#OPOVO_018_z028"/>do <placeName ref="lug:rio_grande_sul">Rio-Grande</placeName>. Em fim para vos mostrar o quadro
+<lb n="27" facs="#OPOVO_018_z029"/>melancolico e horroroso que actualmente apresenta
+<lb n="28" facs="#OPOVO_018_z030"/>esta Capital, principalmente depois da derrota dos
+<lb n="29" facs="#OPOVO_018_z031"/>Liberaes da <placeName ref="lug:bahia">Bahia</placeName>, basta sómente que vos diga, que
+<lb n="30" facs="#OPOVO_018_z032"/>quem governa o <placeName ref="lug:brasil">Brazil</placeName> <choice><orig>saó</orig><reg>são</reg></choice> os Portuguezes, á frente
+<lb n="31" facs="#OPOVO_018_z033"/>dos quaes se acha o infame <persName ref="pes:jose_clemente_pereira">José Clemente Pereira</persName>,
+<lb n="32" facs="#OPOVO_018_z034"/>portuguez, antigo inimigo da Patria, que se pôem em
+<lb n="33" facs="#OPOVO_018_z035"/>campo para restaurar as antigas influencias, e o sis<pc force="weak">-</pc><lb n="34" facs="#OPOVO_018_z036" break="no"/>tema da <choice><orig>retrogradaçaó</orig><reg>retrogradação</reg></choice>. <persName ref="pes:calmon" cert="low">Calmaó</persName> <choice><orig>he</orig><reg>é</reg></choice> outra influencia.
+<lb n="35" facs="#OPOVO_018_z037"/>Quanto ao Ministerio, á frente do qual está o perfido
+<lb n="36" facs="#OPOVO_018_z038"/>e corrupto <persName ref="pes:vasconcellos">Vasconcellos</persName>, acha-se ao soldo dos Portu<pc force="weak">-</pc><lb n="37" facs="#OPOVO_018_z039" break="no"/>gueses. Aqui <choice><orig>naó</orig><reg>não</reg></choice> <choice><orig>he</orig><reg>é</reg></choice> permittido á <choice><orig>hum</orig><reg>um</reg></choice> natural, nem
+<lb n="38" facs="#OPOVO_018_z040"/>ao menos <choice><orig>huma</orig><reg>uma</reg></choice> lagrima pelas desgraças da Patria e
+<lb n="39" facs="#OPOVO_018_z041"/>seus filhos, ultimamente entregues ao furor brutal
+<lb n="40" facs="#OPOVO_018_z042"/>dos Sarracenos, nas ruas da <placeName ref="lug:bahia">Bahia</placeName>, aonde foráo cor<pc force="weak">-</pc><lb n="41" facs="#OPOVO_018_z043" break="no"/>tados em postas, depois de prisioneiros, e muitos
+<lb n="42" facs="#OPOVO_018_z044"/>lançados as chamas!!!... Cabeças das victimas
+<lb n="43" facs="#OPOVO_018_z045"/>ornavaó as sacadas das grades de ferro dos sobrados
+<lb n="44" facs="#OPOVO_018_z046"/>em lugar das maçanetas!!! — <choice><orig>naò</orig><reg>não</reg></choice> continúo a des<pc force="weak">-</pc><lb n="45" facs="#OPOVO_018_z047" break="no"/>crever-vos as maldades e crimes praticados naquella
+<lb n="46" facs="#OPOVO_018_z048"/>Provincia pelos chamados Legalistas ali vencedores,
+<lb n="47" facs="#OPOVO_018_z049"/>por me faltar coragem para tanto.... o <choice><orig>coraçaó</orig><reg>coração</reg></choice>
+<lb n="48" facs="#OPOVO_018_z050"/>se me gela de horror, e a penna quazi me cae da
+<lb n="49" facs="#OPOVO_018_z051"/><choice><orig>maó</orig><reg>mão</reg></choice>. Ah ! elles <choice><orig>he</orig><reg>é</reg></choice> que nos ensinaó a vencer. Oxalá
+<lb n="50" facs="#OPOVO_018_z052"/>que o vosso exercito vingue tantos ultrages á Natu<pc force="weak">-</pc><lb n="51" facs="#OPOVO_018_z053" break="no"/>reza e ao Nacionalismo <choice><orig>taó</orig><reg>tão</reg></choice> abatido. <orgName ref="org:exercito_farroupilha">O Exercito Re<pc force="weak">-</pc><lb n="52" facs="#OPOVO_018_z054" break="no"/>publicano Rio Grandense</orgName> <choice><orig>he</orig><reg>é</reg></choice> hoje as unicas esperan<pc force="weak">-</pc><lb n="53" facs="#OPOVO_018_z055" break="no"/>ças dos <placeName ref="lug:brasil">Brasil</placeName>eiros livres de todo este infeliz Brasil;
+<lb n="54" facs="#OPOVO_018_z056"/>e o terror dos portuguezes e Brasileiros degenerados.
+<lb n="55" facs="#OPOVO_018_z057"/>estes barbaros satelites do Despotismo. Estes andaó
+<lb n="56" facs="#OPOVO_018_z059"/>raivozos e a-sustados com as ultimas noticias aqui
+<lb n="57" facs="#OPOVO_018_z060"/>vindas da completa derrota de <persName ref="pes:marechal_barreto">Sebastiaó Barreto</persName>
+<lb n="58" facs="#OPOVO_018_z061"/>com seus mil e tantos homens; e posto que, elles e
+<cb n="2"/><lb n="59" facs="#OPOVO_018_z062"/>a canalha governante, espalhem ser falça esta noti<pc force="weak">-</pc><lb n="60" facs="#OPOVO_018_z063" break="no"/>cia, que tanto tem reanimado o partido liberal, to<pc force="weak">-</pc><lb n="61" facs="#OPOVO_018_z064" break="no"/>davia este <choice><orig>naó</orig><reg>não</reg></choice> tendo por hora certesa, <choice><orig>naò</orig><reg>não</reg></choice> tem de<pc force="weak">-</pc><lb n="62" facs="#OPOVO_018_z065" break="no"/>sanimado. Ha seis dias que <choice><orig>nao</orig><reg>não</reg></choice> entraó Barcos de
+<lb n="63" facs="#OPOVO_018_z066"/><placeName ref="lug:rio_grande_sul" cert="low">Rio-Grande</placeName>, e <choice><orig>he</orig><reg>é</reg></choice> só o que esperamos para desenga<pc force="weak">-</pc><lb n="64" facs="#OPOVO_018_z067" break="no"/>no; com tudo a canalha que nos governa, fez em<pc force="weak">-</pc><lb n="65" facs="#OPOVO_018_z068" break="no"/>barcar á 5 dias 400 homens, <choice><orig>muniçóes</orig><reg>munições</reg></choice> de guerra e
+<lb n="66" facs="#OPOVO_018_z069"/>mais petrexos. Estes 400 homens <choice><orig>saó</orig><reg>são</reg></choice> os infelizes
+<lb n="67" facs="#OPOVO_018_z070"/>Bahianos arrancados da sua patria, e das prizóes da
+<lb n="68" facs="#OPOVO_018_z071"/>Barra. No numero delles vaó muitos moços bem
+<lb n="69" facs="#OPOVO_018_z072"/>educados, Estudantes, Lavradores, Negociantes e
+<lb n="70" facs="#OPOVO_018_z073"/>atè alguns formados, segundo me afirmaó, em Direito
+<lb n="71" facs="#OPOVO_018_z074"/>e Medicina. Posaó elles em favoravel occassiaó pas<pc force="weak">-</pc><lb n="72" facs="#OPOVO_018_z075" break="no"/>sar para as fileiras dos Livres ! — Amigo se a guer<pc force="weak">-</pc><lb n="73" facs="#OPOVO_018_z076" break="no"/>ra ahi durar por mais <choice><orig>hum</orig><reg>um</reg></choice> anno, a victoria infalli<pc force="weak">-</pc><lb n="74" facs="#OPOVO_018_z077" break="no"/>velmente <choice><orig>he</orig><reg>é</reg></choice> vossa. Faltaó os recursos; a officiali<pc force="weak">-</pc><lb n="75" facs="#OPOVO_018_z078" break="no"/>dade quazi toda se recuza por diverços pretextos á
+<lb n="76" facs="#OPOVO_018_z079"/>marchar. Gente para Soldados <choice><orig>naó</orig><reg>não</reg></choice> ha ; e acabada
+<lb n="77" facs="#OPOVO_018_z080"/>que seja a leva dos Bahianos, <choice><orig>naó</orig><reg>não</reg></choice> poderaó mandar
+<lb n="78" facs="#OPOVO_018_z081"/><choice><orig>hum</orig><reg>um</reg></choice> só Soldado, á <choice><orig>naó</orig><reg>não</reg></choice> ser os pobres que inundaò as
+<lb n="79" facs="#OPOVO_018_z082"/>ruas desta Cidade. O Ministerio da guerra, dirigio
+<lb n="80" facs="#OPOVO_018_z083"/>avizos aos Presidentes da <placeName ref="lug:bahia">Bahia</placeName> e <placeName ref="lug:pernambuco">Pernambuco</placeName> para
+<lb n="81" facs="#OPOVO_018_z084"/>fazerem marchar mil homens; isto <choice><orig>naó</orig><reg>não</reg></choice> passa de pa<pc force="weak">-</pc><lb n="82" facs="#OPOVO_018_z085" break="no"/>lavras. Onde os hiriaó buscar ? Sei que estaó temen<pc force="weak">-</pc><lb n="83" facs="#OPOVO_018_z086" break="no"/>do muito que a coluna ao mando de <persName ref="pes:calmon" cert="low">Calmaó</persName> seja
+<lb n="84" facs="#OPOVO_018_z087"/>tambem derrotada, e se isto acontecer, disem elles,
+<lb n="85" facs="#OPOVO_018_z088"/><choice><orig>naó</orig><reg>não</reg></choice> haverá remedio senaó apellar para <choice><orig>hum</orig><reg>um</reg></choice> empres<pc force="weak">-</pc><lb n="86" facs="#OPOVO_018_z089" break="no"/>timo, e forças extrangeiras. Neste sentido Propos<pc force="weak">-</pc><lb n="87" facs="#OPOVO_018_z090" break="no"/>tas <choice><orig>saó</orig><reg>são</reg></choice> organisadas para serem presentes ao corpo
+<lb n="88" facs="#OPOVO_018_z091"/>Legislativo (aonde os tiranos contaó com grande
+<lb n="89" facs="#OPOVO_018_z092"/>maioria de Legisladores, miseraveis, eleitos por ver<pc force="weak">-</pc><lb n="90" facs="#OPOVO_018_z093" break="no"/>gonhosas caballas; estupidos que vendem o voto
+<lb n="91" facs="#OPOVO_018_z094"/>por dinheiro e rediculos lugares publicos) afim de
+<lb n="92" facs="#OPOVO_018_z095"/>os autorisarem ja engajar cinco mil Suissos que de<pc force="weak">-</pc><lb n="93" facs="#OPOVO_018_z096" break="no"/>veraó fazer a guerra aos Republicanos do <placeName ref="lug:rio_grande_sul">Rio Gran<pc force="weak">-</pc><lb n="94" facs="#OPOVO_018_z097" break="no"/>de</placeName> ; veja, o meu amigo, se isto <choice><orig>naó</orig><reg>não</reg></choice> e equivalendeser
+<lb n="95" facs="#OPOVO_018_z098"/>ao <placeName ref="lug:brasil">Brasil</placeName>, e as outras <choice><orig>Naçóes</orig><reg>Nações</reg></choice> — Nos <choice><orig>naó</orig><reg>não</reg></choice> podemos
+<lb n="96" facs="#OPOVO_018_z099"/>suplantar a independencia de húa Provincia ; temos
+<lb n="97" facs="#OPOVO_018_z100"/>esgotado todos os <choice><sic>recorsos</sic><corr resp="#claude" cert="high">recursos</corr></choice> dentro do Paiz: vinde
+<lb n="98" facs="#OPOVO_018_z101"/>pois extrangeiros ajudar-nos para com vosco repar<pc force="weak">-</pc><lb n="99" facs="#OPOVO_018_z102" break="no"/>tirmos aquelle terreno conquistado — entendo por<pc force="weak">-</pc><lb n="100" facs="#OPOVO_018_z103" break="no"/>tanto que desde este instante tem elles reconhecido
+<lb n="101" facs="#OPOVO_018_z104"/>como devem a Independencia desse Estado, que po<pc force="weak">-</pc><lb n="102" facs="#OPOVO_018_z105" break="no"/>de igualmente engajar extrangeiros para sua defesa.
+</p>
+<p><lb n="103" facs="#OPOVO_018_z106"/>O nosso amigo <persName ref="pes:zambeccari">Zambeccari</persName>, continua com seus
+<lb n="104" facs="#OPOVO_018_z107"/>incommodos de saúde. <choice><orig>Naó</orig><reg>Não</reg></choice> tem sido possivel conse<pc force="weak">-</pc><lb n="105" facs="#OPOVO_018_z108" break="no"/>guir se a <choice><orig>remoçaò</orig><reg>remoção</reg></choice> da prisaó de <placeName ref="lug:fortaleza_santa_cruz">Santa Cruz</placeName>, aonde
+<lb n="106" facs="#OPOVO_018_z109"/>até agora se acha, e qualquer tentativa a esse res<pc force="weak">-</pc><lb n="107" facs="#OPOVO_018_z110" break="no"/>perto nas circomstancias em que nos achamos, nada
+<lb n="108" facs="#OPOVO_018_z111"/>menos seria que peorar sua sorte
+</p>
+</div></div>
+<milestone unit="rule" rendition="#rule" facs="#OPOVO_018_z112"/>
+<div type="section" subtype="news">
+<head rendition="#c #spaced"><lb n="109" facs="#OPOVO_018_z113"/>NOTICIA.
+</head>
+<p><lb n="110" facs="#OPOVO_018_z114"/>Diz-se que o Commandante das forças navaes na
+<lb n="111" facs="#OPOVO_018_z115"/>Provincia de <placeName ref="lug:rio_grande_sul">Rio-Grande</placeName> pedio sua demissáo, e que
+<lb n="112" facs="#OPOVO_018_z116"/>o governo lh’a concedêra, nomeando para substitui-lo
+<lb n="113" facs="#OPOVO_018_z117"/>o snr. <persName ref="pes:marques_lisboa">Marques Lisbóa</persName>.
+</p>
+<bibl rendition="#right #it"><lb n="114" facs="#OPOVO_018_z118"/>(Do <title ref="org:o_parlamentar">Parlamentar</title>.)
+</bibl>
+</div>
+</body>
+<back>
+<milestone unit="rule" rendition="#rule"/>
+<div type="colophon"><p rendition="#c #it"><lb n="115" facs="#OPOVO_018_z119"/><placeName ref="lug:piratini">Piratini</placeName>, <orgName ref="org:typographia_republicana">Typographia Republicana Rio-Grandense</orgName>.
+</p></div>
+<fw type="pageNum" place="bottom" facs="#OPOVO_018_z120" rendition="#c">— 4 —</fw>
+</back>
+</text>
+</TEI>

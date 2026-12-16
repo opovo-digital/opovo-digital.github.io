@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
+  xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="pt">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>O Povo – Edição Digital Acadêmica: personalização TEI (ODD)</title>
+        <respStmt>
+          <resp>modelo editorial</resp>
+          <persName>Carla Menegat</persName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Esqueleto de trabalho, 16 dez. 2026. Ainda não publicado.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Escrito do zero a partir do esboço de codificação do N.º 1 (opovo_n001.xml).</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <head>Modelo de codificação de <title>O Povo</title> (1838–1840)</head>
+
+      <div>
+        <head>Princípios</head>
+        <p>Um arquivo por número do jornal (e por suplemento ou boletim). A codificação registra ao
+          mesmo tempo a estrutura do texto e o aspecto da página impressa: páginas
+          (<gi>pb</gi>), colunas (<gi>cb</gi>), linhas (<gi>lb</gi>, cada uma ligada a uma
+          <gi>zone</gi> do <gi>facsimile</gi>), cabeçalho corrido e paginação (<gi>fw</gi>), filetes
+          (<gi>milestone</gi>), notas de rodapé (<gi>note</gi> com <att>place</att>="foot") e
+          tipografia (<att>rendition</att>, declarado em <gi>tagsDecl</gi>).</p>
+        <p>A camada diplomática conserva a grafia impressa; a camada atualizada é registrada com
+          <gi>choice</gi>/<gi>orig</gi>/<gi>reg</gi>. Erros tipográficos do jornal são registrados com
+          <gi>choice</gi>/<gi>sic</gi>/<gi>corr</gi>; leituras incertas, com <gi>unclear</gi>.</p>
+        <p>Entidades: as menções ficam no texto (<gi>persName</gi>, <gi>placeName</gi>, <gi>orgName</gi>,
+          <gi>title</gi>) com <att>ref</att> em forma de prefixo (pes:, lug:, org:), que aponta para os
+          arquivos de standoff por tipo (standoff_persons.xml, standoff_places.xml, standoff_orgs.xml),
+          comuns a todos os números e alinhados à Varela Digital.</p>
+        <p>A definir: lista de tipos de artigo (<att>subtype</att> de <gi>div</gi>).</p>
+      </div>
+
+      <div>
+        <head>Especificação</head>
+      <schemaSpec ident="opovo" start="TEI" prefix="tei_" targetLang="pt" docLang="pt">
+        <moduleRef key="tei"/>
+        <moduleRef key="core"/>
+        <moduleRef key="header"/>
+        <moduleRef key="textstructure"/>
+        <moduleRef key="tagdocs" include="att gi tag val"/>
+        <moduleRef key="namesdates"/>
+        <moduleRef key="transcr" include="facsimile surface zone fw"/>
+        <moduleRef key="analysis" include="pc"/>
+        <moduleRef key="linking" include="standOff anchor"/>
+
+        <!-- Divisões do texto -->
+        <elementSpec ident="div" mode="change">
+          <attList>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="article"><desc>Artigo ou peça independente</desc></valItem>
+                <valItem ident="section"><desc>Seção com título próprio (Exterior, Notícia, Necrologia…)</desc></valItem>
+                <valItem ident="colophon"><desc>Indicação da tipografia no fim do número</desc></valItem>
+                <valItem ident="supplement"><desc>Suplemento</desc></valItem>
+                <valItem ident="bulletin"><desc>Boletim</desc></valItem>
+                <valItem ident="decree"><desc>Decreto ou ato oficial</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <!-- Cabeçalho corrido e paginação -->
+        <elementSpec ident="fw" mode="change">
+          <attList>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="header"><desc>Título corrido ("O POVO.")</desc></valItem>
+                <valItem ident="pageNum"><desc>Número de página</desc></valItem>
+              </valList>
+            </attDef>
+            <attDef ident="place" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="top"/>
+                <valItem ident="top-left"/>
+                <valItem ident="top-right"/>
+                <valItem ident="bottom"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="note" mode="change">
+          <attList>
+            <attDef ident="place" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="foot"/>
+                <valItem ident="margin"/>
+                <valItem ident="inline"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="milestone" mode="change">
+          <attList>
+            <attDef ident="unit" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="rule"><desc>Filete horizontal</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="pc" mode="change">
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="quote"><desc>Aspas</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="titlePart" mode="change">
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="main"/>
+                <valItem ident="sub"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="num" mode="change">
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="issue"><desc>Número do jornal</desc></valItem>
+                <valItem ident="volume"><desc>Volume</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <!-- Regras de consistência (Schematron) -->
+        <constraintSpec ident="lb-facs" scheme="schematron">
+          <constraint>
+            <sch:rule context="tei:text//tei:lb[not(ancestor::tei:titlePart[@type='main'])]">
+              <sch:assert test="@facs">Toda linha deve apontar para uma zona da imagem (@facs).</sch:assert>
+            </sch:rule>
+          </constraint>
+        </constraintSpec>
+        <constraintSpec ident="ref-resolve" scheme="schematron">
+          <constraint>
+            <sch:rule context="tei:persName[@ref] | tei:placeName[@ref] | tei:orgName[@ref] | tei:title[@ref]">
+              <sch:let name="r" value="normalize-space(@ref)"/>
+              <sch:assert test="if (starts-with($r, '#')) then exists(//*[@xml:id = substring($r, 2)]) else (substring-before($r, ':') = //tei:prefixDef/@ident)">O @ref aponta para um identificador local inexistente ou usa um prefixo não declarado em listPrefixDef (pes:, lug:, org:).</sch:assert>
+            </sch:rule>
+          </constraint>
+        </constraintSpec>
+        <constraintSpec ident="weak-hyphen" scheme="schematron">
+          <constraint>
+            <sch:rule context="tei:pc[@force='weak']">
+              <sch:assert test="following-sibling::*[not(self::tei:fw or self::tei:pb or self::tei:cb)][1][self::tei:lb[@break='no']] or following::tei:lb[1][@break='no']">Hífen de fim de linha sem quebra de linha logo depois.</sch:assert>
+            </sch:rule>
+          </constraint>
+        </constraintSpec>
+      </schemaSpec>
+      </div>
+    </body>
+  </text>
+</TEI>
